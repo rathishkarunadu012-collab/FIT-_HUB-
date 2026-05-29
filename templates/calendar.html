@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Class Calendar - FIT_HUB</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+:root{
+    --bg:#050505;
+    --glass:rgba(18,18,18,.72);
+    --border:rgba(255,255,255,.06);
+    --text:#ffffff;
+    --muted:#b8b8b8;
+    --red:#ff3131;
+    --green:#19e000;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:url('/static/images/admin-bg.jpg') center/cover fixed no-repeat;
+    color:var(--text);
+    min-height:100vh;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    backdrop-filter:blur(8px);
+    z-index:-1;
+}
+
+/* ===== LAYOUT ===== */
+
+.page-shell{
+    max-width:1350px;
+    margin:auto;
+    padding:18px;
+}
+
+.calendar-grid{
+    display:grid;
+    grid-template-columns:1.5fr .9fr;
+    gap:18px;
+}
+
+/* ===== BACK BUTTON ===== */
+
+.back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 18px;
+    border-radius:16px;
+    background:rgba(20,20,20,.75);
+    border:1px solid var(--border);
+    color:#fff;
+    text-decoration:none;
+    font-size:.9rem;
+    font-weight:600;
+    margin-bottom:18px;
+}
+
+/* ===== MAIN PANEL ===== */
+
+.glass-panel{
+    background:linear-gradient(145deg, rgba(10,10,10,.82), rgba(18,18,18,.62));
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:18px;
+    backdrop-filter:blur(16px);
+}
+
+.glass-panel h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:2rem;
+    font-weight:900;
+    margin-bottom:18px;
+}
+
+/* ===== CLASS CARD ===== */
+
+.class-card{
+    background:rgba(20,20,20,.7);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:16px;
+    margin-top:14px;
+    transition:.25s;
+}
+
+.class-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+.class-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+}
+
+.class-title{
+    font-size:1rem;
+    font-weight:800;
+}
+
+/* ===== LIVE BADGE ===== */
+
+.live-pill{
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:.7rem;
+    font-weight:700;
+    color:#ff6b6b;
+    background:rgba(255,0,0,.12);
+}
+
+/* ===== INFO GRID ===== */
+
+.class-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.info-box{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.05);
+    border-radius:14px;
+    padding:10px;
+}
+
+.info-box span{
+    font-size:.7rem;
+    color:#aaa;
+    display:block;
+    margin-bottom:4px;
+}
+
+.info-box strong{
+    font-size:.95rem;
+}
+
+/* ===== PROGRESS ===== */
+
+.progress-wrap{
+    margin-top:12px;
+}
+
+.seat-top{
+    display:flex;
+    justify-content:space-between;
+    font-size:.8rem;
+    color:#aaa;
+    margin-bottom:6px;
+}
+
+.progress-bar{
+    height:8px;
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    background:linear-gradient(90deg,#00f5a0,#00d9ff);
+}
+
+/* ===== BUTTON ===== */
+
+.register-btn{
+    width:100%;
+    margin-top:14px;
+    border:none;
+    border-radius:14px;
+    padding:12px;
+    font-size:.9rem;
+    font-weight:800;
+    background:linear-gradient(90deg,#19e000,#11b800);
+    color:#fff;
+}
+
+/* ===== RIGHT SIDE ===== */
+
+.calendar-right{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.side-card{
+    background:rgba(18,18,18,.7);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:16px;
+}
+
+.side-card h3{
+    font-size:1.1rem;
+    margin-bottom:12px;
+}
+
+.side-item{
+    font-size:.85rem;
+    padding:8px 0;
+    border-bottom:1px solid rgba(255,255,255,.05);
+    color:#ccc;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:1000px){
+    .calendar-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+<link rel="stylesheet" href="/static/css/style.css?v=2">
+</head>
+<body>
+
+<div class="page-shell">
+
+    <a href="/dashboard" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <div class="calendar-grid">
+
+        <!-- LEFT -->
+        <div class="calendar-left">
+
+            <div class="glass-panel">
+                <h2><i class="fa-solid fa-calendar-days"></i> Class Calendar & RSVP</h2>
+
+                {% for c in classes %}
+                <div class="class-card">
+
+                    <div class="class-top">
+                        <div class="class-title">{{ c.name }}</div>
+                        <div class="live-pill">Live Class</div>
+                    </div>
+
+                    <div class="class-grid">
+                        <div class="info-box">
+                            <span>Date</span>
+                            <strong>{{ c.date }}</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <span>Time</span>
+                            <strong>{{ c.time }}</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <span>Instructor</span>
+                            <strong>{{ c.instructor }}</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <span>Seats</span>
+                            <strong>{{ c.available }} / {{ c.max_seats }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="progress-wrap">
+                        <div class="seat-top">
+                            <span>Seat Availability</span>
+                            <span>{{ c.available }} Left</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ (c.available / c.max_seats)*100 }}%;"></div>
+                        </div>
+                    </div>
+
+                    {% if c.has_rsvp %}
+                        <button class="register-btn"><i class="fa-solid fa-circle-check"></i> Registered</button>
+                    {% elif c.available > 0 %}
+                        <form action="/rsvp_class/{{ c.id }}" method="POST">
+                            <button type="submit" class="rsvp-btn book">
+                                <i class="fa-solid fa-ticket"></i> Reserve Spot
+                            </button>
+                        </form>
+                    {% else %}
+                        <button class="rsvp-btn full">
+                            <i class="fa-solid fa-ban"></i> Class Full
+                        </button>
+                    {% endif %}
+
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="calendar-right">
+
+            <div class="side-card">
+                <h3><i class="fa-solid fa-bolt"></i> Live Status</h3>
+                <div class="side-item">Classes Open for RSVP</div>
+                <div class="side-item">Real-time Seat Availability</div>
+                <div class="side-item">Trainer Verified Sessions</div>
+            </div>
+
+            <div class="side-card">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Bookings</h3>
+                {% for c in classes if c.has_rsvp %}
+                    <div class="side-item">{{ c.name }} — Registered</div>
+                {% else %}
+                    <div class="side-item">No recent class bookings</div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

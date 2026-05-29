@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT_HUB Members</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:url("{{ url_for('static', filename='images/admin-bg.jpg') }}") no-repeat center center fixed;
+            background-size:cover;
+            color:#fff;
+            min-height:100vh;
+        }
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.76);
+            backdrop-filter:blur(6px);
+            z-index:-1;
+        }
+        .container{
+            width:94%;
+            max-width:1400px;
+            margin:30px auto;
+            background:rgba(8,12,18,.92);
+            border:1px solid rgba(255,49,49,.18);
+            border-radius:26px;
+            padding:28px;
+            box-shadow:0 0 35px rgba(255,49,49,.08);
+        }
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:24px;
+        }
+        .back-btn{
+            color:#cfcfcf;
+            text-decoration:none;
+            font-weight:600;
+        }
+        .back-btn:hover{color:#fff}
+        .page-title{
+            font-size:30px;
+            font-weight:800;
+            color:#ff3131;
+            letter-spacing:1px;
+        }
+
+        .toolbar{
+            display:grid;
+            grid-template-columns:1.4fr .8fr .8fr;
+            gap:14px;
+            margin-bottom:22px;
+        }
+        .tool{
+            background:rgba(255,255,255,.03);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:14px;
+            padding:14px 16px;
+        }
+        .tool input,.tool select{
+            width:100%;
+            background:transparent;
+            border:none;
+            outline:none;
+            color:#fff;
+            font-size:14px;
+        }
+        .tool select option{
+            background:#0b0f14;
+            color:#fff;
+        }
+
+        .members-shell{
+            border-radius:22px;
+            overflow:hidden;
+            border:1px solid rgba(255,49,49,.14);
+            background:rgba(0,0,0,.22);
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+        th{
+            background:rgba(255,0,0,.10);
+            color:#ff3131;
+            text-align:left;
+            padding:18px;
+            font-size:13px;
+            text-transform:uppercase;
+            letter-spacing:1px;
+        }
+        td{
+            padding:18px;
+            border-top:1px solid rgba(255,255,255,.06);
+            color:#f1f1f1;
+            vertical-align:middle;
+        }
+        tr:hover{background:rgba(255,255,255,.03)}
+
+        .member-cell{
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+        .avatar{
+            width:46px;
+            height:46px;
+            border-radius:50%;
+            background:linear-gradient(135deg,#ff3131,#7a0000);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:800;
+            font-size:16px;
+            color:#fff;
+            flex-shrink:0;
+        }
+        .member-name{
+            font-weight:700;
+            color:#fff;
+            font-size:15px;
+        }
+        .member-mail{
+            font-size:12px;
+            color:#9d9d9d;
+            margin-top:4px;
+        }
+
+        .badge{
+            display:inline-block;
+            padding:7px 12px;
+            border-radius:30px;
+            font-size:11px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1px;
+        }
+        .basic{background:rgba(0,229,255,.12);color:#00e5ff}
+        .premium{background:rgba(255,170,0,.12);color:#ffaa00}
+        .elite{background:rgba(170,0,255,.12);color:#d27dff}
+
+        .paid{background:rgba(0,255,102,.12);color:#00ff66}
+        .pending{background:rgba(255,170,0,.12);color:#ffaa00}
+        .expired{background:rgba(255,49,49,.12);color:#ff3131}
+        .none{background:rgba(150,150,150,.12);color:#bfbfbf}
+
+        .action-btn{
+            padding:9px 14px;
+            border-radius:12px;
+            border:1px solid rgba(255,255,255,.10);
+            background:transparent;
+            color:#fff;
+            cursor:pointer;
+            font-size:12px;
+            font-weight:600;
+            transition:.3s;
+        }
+        .action-btn:hover{
+            background:#fff;
+            color:#000;
+        }
+
+        .profile-modal{
+            display:none;
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.72);
+            z-index:9999;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+        .profile-box{
+            width:100%;
+            max-width:460px;
+            background:rgba(8,12,18,.96);
+            border:1px solid rgba(255,49,49,.20);
+            border-radius:24px;
+            padding:26px;
+            box-shadow:0 0 35px rgba(255,49,49,.10);
+        }
+        .close-btn{
+            float:right;
+            cursor:pointer;
+            color:#ff3131;
+            font-size:22px;
+        }
+        .profile-head{
+            text-align:center;
+            margin-bottom:22px;
+        }
+        .profile-avatar{
+            width:88px;
+            height:88px;
+            border-radius:50%;
+            background:linear-gradient(135deg,#ff3131,#7a0000);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:30px;
+            font-weight:800;
+            margin:0 auto 14px;
+        }
+        .profile-head h2{
+            font-size:26px;
+            color:#fff;
+        }
+        .profile-grid{
+            display:grid;
+            gap:14px;
+        }
+        .profile-card{
+            background:rgba(255,255,255,.03);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:14px;
+            padding:14px;
+        }
+        .profile-label{
+            color:#8f8f8f;
+            font-size:12px;
+            text-transform:uppercase;
+            margin-bottom:6px;
+        }
+        .profile-value{
+            color:#fff;
+            font-size:15px;
+            font-weight:600;
+        }
+
+        @media(max-width:950px){
+            .toolbar{grid-template-columns:1fr}
+            th,td{padding:12px;font-size:13px}
+            .page-title{font-size:24px}
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-bar">
+        <a href="/admin" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back To Admin</a>
+        <div class="page-title">Members Control Center</div>
+    </div>
+
+    <div class="toolbar">
+        <div class="tool">
+            <input type="text" id="searchInput" placeholder="Search member by name or email..." onkeyup="applyFilters()">
+        </div>
+        <div class="tool">
+            <select id="planFilter" onchange="applyFilters()">
+                <option value="">All Plans</option>
+                <option value="basic">Basic</option>
+                <option value="premium">Premium</option>
+                <option value="elite">Elite</option>
+            </select>
+        </div>
+        <div class="tool">
+            <select id="statusFilter" onchange="applyFilters()">
+                <option value="">All Status</option>
+                <option value="paid">Paid</option>
+                <option value="pending">Pending</option>
+                <option value="expired">Expired</option>
+                <option value="none">None</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="members-shell">
+        <table id="membersTable">
+            <tr>
+                <th>Member</th>
+                <th>Plan</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for m in members %}
+            <tr data-plan="{{ m.plan|lower }}" data-status="{{ (m.payment_status or 'none')|lower }}">
+                <td>
+                    <div class="member-cell">
+                        <div class="avatar">{{ m.name[0] }}</div>
+                        <div>
+                            <div class="member-name">{{ m.name }}</div>
+                            <div class="member-mail">{{ m.email if m.email else 'member@fithub.com' }}</div>
+                        </div>
+                    </div>
+                </td>
+
+                <td><span class="badge {{ m.plan|lower }}">{{ m.plan }}</span></td>
+
+                <td>
+                    <span class="badge {{ (m.payment_status or 'none')|lower }}">
+                        {{ m.payment_status if m.payment_status else 'None' }}
+                    </span>
+                </td>
+
+                <td>
+                    <button class="action-btn view-profile-btn"
+                        data-name="{{ m.name }}"
+                        data-email="{{ m.email if m.email else 'member@fithub.com' }}"
+                        data-plan="{{ m.plan }}"
+                        data-status="{{ m.payment_status if m.payment_status else 'None' }}">
+                        View Profile
+                    </button>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align:center;color:#9a9a9a;padding:28px;">No members found</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<div class="profile-modal" id="profileModal">
+    <div class="profile-box">
+        <span class="close-btn" onclick="closeProfile()">&times;</span>
+
+        <div class="profile-head">
+            <div class="profile-avatar" id="pAvatar">A</div>
+            <h2 id="pName">Member Name</h2>
+        </div>
+
+        <div class="profile-grid">
+            <div class="profile-card">
+                <div class="profile-label">Email</div>
+                <div class="profile-value" id="pEmail"></div>
+            </div>
+            <div class="profile-card">
+                <div class="profile-label">Membership Plan</div>
+                <div class="profile-value" id="pPlan"></div>
+            </div>
+            <div class="profile-card">
+                <div class="profile-label">Payment Status</div>
+                <div class="profile-value" id="pStatus"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% for p in payments %}
+<tr>
+    <td>{{ p.member_name }}</td>
+    <td>₹{{ p.amount }}</td>
+    <td>{{ p.status }}</td>
+    <td>{{ p.approval_status }}</td>
+    <td>
+        {% if p.approval_status == "Pending" %}
+       <form action="/admin/approve_renewal/{{ m.payment_id }}" method="POST">
+    <button type="submit">Approve</button>
+</form>
+        {% else %}
+        Approved
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+<script>
+function applyFilters() {
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const plan = document.getElementById("planFilter").value;
+    const status = document.getElementById("statusFilter").value;
+    const rows = document.querySelectorAll("#membersTable tr");
+
+    rows.forEach((row, i) => {
+        if (i === 0) return;
+
+        const text = row.innerText.toLowerCase();
+        const rowPlan = row.dataset.plan || "";
+        const rowStatus = row.dataset.status || "";
+
+        let show = true;
+
+        if (search && !text.includes(search)) show = false;
+        if (plan && rowPlan !== plan) show = false;
+        if (status && rowStatus !== status) show = false;
+
+        row.style.display = show ? "" : "none";
+    });
+}
+
+function closeProfile() {
+    document.getElementById("profileModal").style.display = "none";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".view-profile-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+            document.getElementById("pAvatar").innerText = this.dataset.name.charAt(0).toUpperCase();
+            document.getElementById("pName").innerText = this.dataset.name;
+            document.getElementById("pEmail").innerText = this.dataset.email;
+            document.getElementById("pPlan").innerText = this.dataset.plan;
+            document.getElementById("pStatus").innerText = this.dataset.status;
+            document.getElementById("profileModal").style.display = "flex";
+        });
+    });
+});
+</script>
+</body>
+</html>

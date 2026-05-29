@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIT_HUB • Progress</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+    --bg:#04060f;
+    --surface:rgba(10,13,28,.92);
+    --surface-soft:rgba(12,18,40,.82);
+    --border:rgba(255,255,255,.10);
+    --accent:#ff2e61;
+    --accent2:#a564ff;
+    --cyan:#00eaff;
+    --text:#eef2ff;
+    --muted:#9ea7c4;
+    --shadow:0 35px 100px rgba(0,0,0,.34);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    color:var(--text);
+    background:url('/static/images/admin-bg.jpg') center/cover fixed no-repeat;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,46,97,.10), transparent 30%),
+        radial-gradient(circle at 85% 15%, rgba(0,234,255,.08), transparent 25%),
+        linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.84));
+    z-index:-1;
+}
+
+.page{
+    width:min(1320px, calc(100% - 30px));
+    margin:auto;
+    padding:28px 0 40px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:24px;
+    gap:14px;
+}
+
+.back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color:#fff;
+    padding:12px 18px;
+    border-radius:999px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.10);
+    transition:.25s ease;
+}
+
+.back-btn:hover{
+    background:rgba(255,46,97,.12);
+    transform:translateX(-2px);
+}
+
+.live-chip{
+    padding:10px 16px;
+    border-radius:999px;
+    background:rgba(0,234,255,.10);
+    color:var(--cyan);
+    font-weight:700;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(0,234,255,.18);}
+    50%{ box-shadow:0 0 0 12px rgba(0,234,255,0);}
+}
+
+.hero{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:30px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(16px);
+    padding:28px;
+    margin-bottom:24px;
+}
+
+.hero h1{
+    font-size:clamp(2rem,3vw,3rem);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:12px;
+}
+
+.hero h1 i{ color:#ff9a00; }
+
+.hero p{
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin:24px 0;
+}
+
+.card{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;
+    padding:22px;
+    transition:.25s ease;
+    animation:fadeUp .55s ease both;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(255,255,255,.14);
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.card span{
+    color:var(--muted);
+    font-size:.86rem;
+    display:block;
+    margin-bottom:10px;
+}
+
+.card strong{
+    font-size:2.1rem;
+    color:#fff;
+}
+
+.card small{
+    display:block;
+    margin-top:8px;
+    color:#c7cceb;
+}
+
+.layout{
+    display:grid;
+    grid-template-columns:minmax(0,2fr) 340px;
+    gap:24px;
+}
+
+.panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:28px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(16px);
+    padding:24px;
+}
+
+.panel h2{
+    font-size:1.45rem;
+    margin-bottom:8px;
+}
+
+.panel-sub{
+    color:var(--muted);
+    margin-bottom:18px;
+}
+
+.chart-wrap{
+    height:360px;
+}
+
+.side{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.side-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:22px;
+}
+
+.side-card h3{
+    font-size:1.15rem;
+    margin-bottom:14px;
+}
+
+.progress-line{
+    height:10px;
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    overflow:hidden;
+    margin-top:14px;
+}
+
+.progress-fill{
+    height:100%;
+    width:72%;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--cyan),var(--accent2));
+    animation:grow 1.4s ease;
+}
+
+@keyframes grow{
+    from{width:0;}
+    to{width:72%;}
+}
+
+.side-card p{
+    color:#dce2ff;
+    margin-top:10px;
+    line-height:1.55;
+}
+
+.side-card i{
+    color:var(--cyan);
+    margin-right:8px;
+}
+
+@media(max-width:1100px){
+    .layout{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:700px){
+    .stats{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="topbar">
+        <a href="/dashboard" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+        <div class="live-chip">Real-Time Insights</div>
+    </div>
+
+    <div class="hero">
+        <h1><i class="fa-solid fa-chart-line"></i> Biometric Progress</h1>
+        <p>Track your body performance, recovery, biometrics and training consistency with real-time progress insights.</p>
+
+        <div class="stats">
+            <div class="card">
+                <span>BMI INDEX</span>
+                <strong>{{ bmi }}</strong>
+                <small>Current body mass index</small>
+            </div>
+            <div class="card">
+                <span>CALORIES</span>
+                <strong>{{ calories }}</strong>
+                <small>Daily burn estimate</small>
+            </div>
+            <div class="card">
+                <span>HEART BPM</span>
+                <strong>{{ avg_bpm }}</strong>
+                <small>Average heart rate</small>
+            </div>
+            <div class="card">
+                <span>HYDRATION</span>
+                <strong>{{ water }}L</strong>
+                <small>Daily water intake</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="layout">
+
+        <div class="panel">
+            <h2>Progress Analytics</h2>
+            <div class="panel-sub">Weekly biometric trend based on workout activity and recovery performance.</div>
+            <div class="chart-wrap">
+                <canvas id="progressChart"></canvas>
+            </div>
+        </div>
+
+        <div class="side">
+            <div class="side-card">
+                <h3><i class="fa-solid fa-fire"></i> Recovery Score</h3>
+                <p><strong>72%</strong> optimal recovery state</p>
+                <div class="progress-line"><div class="progress-fill"></div></div>
+            </div>
+
+            <div class="side-card">
+                <h3><i class="fa-solid fa-dumbbell"></i> Today’s Focus</h3>
+                <p><i class="fa-solid fa-check"></i> Pullups – 3 sets</p>
+                <p><i class="fa-solid fa-check"></i> Barbell Rows – 4 sets</p>
+                <p><i class="fa-solid fa-check"></i> Dumbbell Curl – 3 sets</p>
+            </div>
+
+            <div class="side-card">
+                <h3><i class="fa-solid fa-bolt"></i> Live Insight</h3>
+                <p>Your hydration and recovery are stable. Maintain protein intake and continue progressive overload training.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const ctx = document.getElementById("progressChart");
+
+new Chart(ctx,{
+    type:'line',
+    data:{
+        labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+        datasets:[
+            {
+                label:"Calories",
+                data:[420,510,480,560,610,530,590],
+                borderColor:"#ff2e61",
+                backgroundColor:"rgba(255,46,97,0.12)",
+                fill:true,
+                tension:.4
+            },
+            {
+                label:"BPM",
+                data:[98,102,96,110,104,99,101],
+                borderColor:"#00eaff",
+                backgroundColor:"rgba(0,234,255,0.08)",
+                fill:true,
+                tension:.4
+            },
+            {
+                label:"Hydration",
+                data:[2.5,2.8,2.3,3.0,2.7,3.1,2.9],
+                borderColor:"#a564ff",
+                backgroundColor:"rgba(165,100,255,0.08)",
+                fill:true,
+                tension:.4
+            }
+        ]
+    },
+    options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{
+            legend:{ labels:{ color:"#fff" } }
+        },
+        scales:{
+            x:{ ticks:{ color:"#aaa" }, grid:{ color:"rgba(255,255,255,.04)" } },
+            y:{ ticks:{ color:"#aaa" }, grid:{ color:"rgba(255,255,255,.04)" } }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

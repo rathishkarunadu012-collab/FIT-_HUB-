@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recover Member Account</title>
+    <style>
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:#0b0b0b;
+            color:white;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+        }
+
+        .box{
+            width:420px;
+            background:rgba(255,255,255,0.06);
+            padding:35px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 20px 50px rgba(0,0,0,.45);
+        }
+
+        h2{
+            margin-bottom:10px;
+            color:#ff3b3b;
+        }
+
+        p{
+            color:#bbb;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:10px;
+            margin:12px 0;
+            font-size:15px;
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:10px;
+            background:red;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            opacity:.9;
+        }
+
+        a{
+            display:block;
+            margin-top:15px;
+            color:#ccc;
+            text-decoration:none;
+        }
+
+
+        .msg{
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:15px;
+    font-size:.92rem;
+    font-weight:600;
+}
+
+.msg.error{
+    background:rgba(255,0,0,.15);
+    color:#ff6b6b;
+    border:1px solid rgba(255,0,0,.25);
+}
+
+.msg.success{
+    background:rgba(0,255,140,.12);
+    color:#00ff9d;
+    border:1px solid rgba(0,255,140,.22);
+}
+
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Recover Member Account</h2>
+    <p>Enter your registered email. Admin will verify and reset your password.</p>
+
+    {% if error %}
+    <div class="msg error">{{ error }}</div>
+{% endif %}
+
+{% if success %}
+    <div class="msg success">{{ success }}</div>
+{% endif %}
+
+
+    <form method="POST">
+        <input type="email" name="email" placeholder="Enter registered email" required>
+        <button type="submit">Send Recovery Request</button>
+    </form>
+
+    <a href="/login">Back to Login</a>
+</div>
+
+</body>
+</html>

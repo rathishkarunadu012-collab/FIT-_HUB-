@@ -1,0 +1,200 @@
+/* =========================
+   FIT_HUB Ultra Premium Member Theme
+   Theme only (layout unchanged)
+   ========================= */
+
+:root{
+    --bg-1:#05070d;
+    --bg-2:#0a0f1c;
+    --glass:rgba(14,18,28,.78);
+    --glass-2:rgba(20,26,38,.62);
+    --line:rgba(255,255,255,.08);
+    --line-soft:rgba(255,255,255,.05);
+    --txt:#ffffff;
+    --muted:#b8c0d4;
+    --red:#ff2e4d;
+    --red-2:#ff4d6d;
+    --cyan:#00eaff;
+    --cyan-soft:rgba(0,234,255,.18);
+    --shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+/* Background */
+html,body{
+    background:transparent !important;
+    color:var(--txt) !important;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(135deg, rgba(5,8,15,.78), rgba(5,8,15,.82)),
+        url("/static/images/admin-bg.jpg") center/cover no-repeat;
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at top right, rgba(255,46,77,.12), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(0,234,255,.08), transparent 30%);
+    backdrop-filter: blur(6px);
+    z-index:-1;
+}
+
+/* Sidebar */
+.sidebar{
+    background:rgba(8,12,22,.92) !important;
+    border-right:1px solid rgba(255,255,255,.06) !important;
+    box-shadow:0 0 40px rgba(0,0,0,.45) !important;
+    backdrop-filter:blur(14px) !important;
+}
+
+.sidebar h2{
+    color:#fff !important;
+    letter-spacing:.18em !important;
+    font-weight:800 !important;
+}
+
+.sidebar a{
+    color:#bfc7d9 !important;
+    border-radius:12px !important;
+    margin:4px 12px !important;
+    transition:all .28s ease !important;
+}
+
+.sidebar a:hover{
+    background:linear-gradient(90deg, rgba(255,46,77,.18), rgba(255,46,77,.05)) !important;
+    color:#fff !important;
+    transform:translateX(4px) !important;
+}
+
+/* Header */
+.header-section h1{
+    color:#fff !important;
+    letter-spacing:.08em !important;
+    font-weight:800 !important;
+    text-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+
+/* Profile */
+.profile-btn{
+    background:rgba(255,255,255,.06) !important;
+    border:1px solid rgba(255,255,255,.08) !important;
+    box-shadow:0 0 20px rgba(255,46,77,.18) !important;
+}
+
+.profile-btn i{
+    color:#fff !important;
+}
+
+.profile-btn:hover{
+    background:rgba(255,46,77,.15) !important;
+}
+
+.profile-dropdown{
+    background:rgba(10,14,24,.96) !important;
+    border:1px solid rgba(255,255,255,.08) !important;
+    border-radius:16px !important;
+    box-shadow:0 18px 50px rgba(0,0,0,.45) !important;
+}
+
+.profile-dropdown a{
+    color:#fff !important;
+}
+
+.profile-dropdown a:hover{
+    background:rgba(255,46,77,.12) !important;
+}
+
+/* Chips */
+.metric-chip{
+    background:rgba(255,255,255,.05) !important;
+    border:1px solid rgba(255,255,255,.10) !important;
+    color:#fff !important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.02) !important;
+}
+
+/* Main cards */
+.activity-graph-container,
+.quick-actions,
+.glass-card,
+.workout-form,
+.metric-card{
+    background:linear-gradient(180deg, rgba(20,24,34,.72), rgba(12,16,24,.86)) !important;
+    border:1px solid rgba(255,255,255,.08) !important;
+    box-shadow:0 24px 60px rgba(0,0,0,.30) !important;
+    backdrop-filter:blur(18px) !important;
+}
+
+/* Action buttons */
+.action-btn{
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)) !important;
+    border:1px solid rgba(255,255,255,.08) !important;
+    color:#fff !important;
+    border-radius:20px !important;
+}
+
+.action-btn:hover{
+    background:linear-gradient(135deg, rgba(255,46,77,.18), rgba(255,46,77,.06)) !important;
+    transform:translateY(-2px) !important;
+}
+
+/* Text */
+h1,h2,h3,h4,strong{
+    color:#fff !important;
+}
+
+p,span,li,label,td{
+    color:#c3cbdb !important;
+}
+
+/* Forms */
+input,select,textarea{
+    background:rgba(255,255,255,.05) !important;
+    border:1px solid rgba(255,255,255,.08) !important;
+    color:#fff !important;
+    border-radius:18px !important;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:rgba(255,46,77,.45) !important;
+    background:rgba(255,46,77,.06) !important;
+    color:#fff !important;
+    outline:none !important;
+}
+
+/* Buttons */
+button,
+input[type=submit]{
+    background:linear-gradient(135deg,#ff2e4d,#ff4d6d) !important;
+    color:#fff !important;
+    border:none !important;
+    box-shadow:0 16px 34px rgba(255,46,77,.26) !important;
+}
+
+button:hover,
+input[type=submit]:hover{
+    transform:translateY(-2px) !important;
+    box-shadow:0 22px 42px rgba(255,46,77,.34) !important;
+}
+
+/* Chart */
+canvas{
+    background:rgba(8,10,18,.35) !important;
+    border-radius:18px !important;
+}
+
+/* Metric cards */
+.metric-card strong{
+    color:#fff !important;
+}
+
+.metric-card span,
+.metric-card small{
+    color:#aab4c8 !important;
+}

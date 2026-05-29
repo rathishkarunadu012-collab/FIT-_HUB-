@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT_HUB Admin</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: url("/static/images/admin-bg.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.70);
+            backdrop-filter: blur(5px);
+            z-index: -1;
+        }
+
+        /* SIDEBAR */
+      .sidebar{
+    width:260px;
+    height:100vh;
+    position:fixed;
+    top:0;
+    left:0;
+    background:rgba(0,0,0,.96);
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding:20px 18px;
+    border-right:1px solid rgba(255,255,255,.05);
+    z-index:1000;
+}
+
+.sidebar::-webkit-scrollbar{
+    width:6px;
+}
+
+.sidebar::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+    background:#ff3131;
+    border-radius:10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover{
+    background:#ff4d4d;
+}
+
+        .logo {
+            text-align: center;
+            color: #ff3131;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 20px;
+            letter-spacing: 2px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            padding: 16px 20px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #ff3131;
+        }
+
+        .sidebar i {
+            width: 20px;
+        }
+
+        .sidebar a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 12px;
+    border-radius:12px;
+    color:#fff;
+    text-decoration:none;
+    transition:.25s ease;
+}
+
+.sidebar a:hover{
+    background:rgba(255,49,49,.08);
+}
+
+        /* MAIN */
+        .main {
+            margin-left: 250px;
+            padding: 25px;
+        }
+
+        .main-content{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    min-height:100vh;
+    padding:20px 26px;
+    overflow-x:hidden;
+}
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .top-title {
+            font-size: 24px;
+            color: #ff3131;
+        }
+
+        .profile {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 30px;
+            background: rgba(10, 15, 20, 0.95);
+            border: 1px solid rgba(255, 46, 46, 0.5);
+            border-radius: 8px;
+            padding: 10px;
+            min-width: 120px;
+        }
+
+        .profile:hover .dropdown {
+            display: block;
+        }
+
+        .dropdown a {
+            display: block;
+            color: #ff3131;
+            text-decoration: none;
+            margin: 8px 0;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(8, 12, 18, 0.92);
+            border: 1px solid rgba(255, 49, 49, 0.35);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #ff3131;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        .counter {
+            font-size: 34px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* GRID */
+        .cyber-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.9fr;
+            gap: 30px;
+            margin-top: 35px;
+        }
+
+        .cyber-panel {
+            background: rgba(8, 12, 18, 0.92);
+            border: 1px solid rgba(255, 49, 49, 0.35);
+            border-radius: 20px;
+            padding: 28px;
+            min-height: 560px;
+        }
+
+        .cp-title {
+            color: #f3f3f3;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 49, 49, 0.35);
+        }
+
+        .cp-title i {
+            color: #ff3131;
+            margin-right: 10px;
+        }
+
+        /* FORM */
+        .cyber-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .cyber-form label {
+            display: block;
+            color: #a8a8a8;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .cyber-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(0, 0, 0, 0.45);
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .cyber-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #ff0000, #ff4747);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .success-box {
+            background: rgba(0, 120, 20, 0.45);
+            color: #00ff66;
+            padding: 14px;
+            border: 1px solid #00ff66;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* FEED */
+        .feed-list {
+            list-style: none;
+        }
+
+        .feed-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 3px solid #ff3131;
+        }
+
+        .feed-name {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .feed-date {
+            color: #9d9d9d;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .feed-plan {
+            color: #00ff66;
+            background: rgba(0, 255, 80, 0.12);
+            border: 1px solid rgba(0, 255, 80, 0.35);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .empty-feed {
+            color: #777;
+            text-align: center;
+            font-style: italic;
+            margin-top: 120px;
+            font-size: 24px;
+        }
+
+        .feed-link-wrap {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .feed-link {
+            color: #ff3131;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        /* TABLES */
+        .section-title {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 50px 0 20px;
+        }
+
+        .section-link {
+            display: inline-block;
+            color: #ff3131;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(8, 12, 18, 0.92);
+            border: 1px solid rgba(255, 49, 49, 0.25);
+            margin-top: 20px;
+        }
+
+        th {
+            background: #050505;
+            color: white;
+            padding: 16px;
+            text-align: center;
+        }
+
+        td {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid #222;
+        }
+
+        tr:hover {
+            background: rgba(255, 49, 49, 0.08);
+        }
+
+        /* --- FIX PROFILE HOVER GAP --- */
+.profile{
+    position:relative;
+    cursor:pointer;
+    padding-bottom:12px;   /* creates hover bridge */
+}
+
+.profile > i{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:rgba(255,255,255,.10);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    transition:.3s;
+}
+
+.profile > i:hover{
+    background:#ff3131;
+    box-shadow:0 0 14px rgba(255,49,49,.35);
+}
+
+/* keep dropdown attached to icon */
+.dropdown{
+    display:none;
+    position:absolute;
+    right:0;
+    top:42px;   /* no gap now */
+    min-width:210px;
+    background:rgba(10,15,20,.97);
+    border:1px solid rgba(255,46,46,.35);
+    border-radius:14px;
+    padding:10px;
+    z-index:9999;
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+
+/* show on hover */
+.profile:hover .dropdown{
+    display:block;
+}
+
+/* show on click too */
+.dropdown.show{
+    display:block;
+}
+
+.dropdown a{
+    display:block;
+    color:#ddd;
+    text-decoration:none;
+    margin:4px 0;
+    padding:10px 12px;
+    border-radius:10px;
+    transition:.25s;
+}
+
+.dropdown a:hover{
+    background:rgba(255,49,49,.12);
+    color:#fff;
+}
+
+/* ===== PREMIUM DASHBOARD ADD-ON ===== */
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+    margin-top:28px;
+}
+
+.dash-panel{
+    background:rgba(8,12,18,.92);
+    border:1px solid rgba(255,49,49,.18);
+    border-radius:22px;
+    padding:22px;
+}
+
+.full-panel{
+    margin-top:22px;
+}
+
+.dash-title{
+    font-size:18px;
+    font-weight:700;
+    color:#ff3131;
+    margin-bottom:18px;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.sync-list,.booking-list,.member-feed{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.sync-card,.booking-card,.member-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px;
+    border-radius:16px;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.05);
+}
+
+.sync-name,.booking-name,.member-name{
+    font-size:15px;
+    font-weight:700;
+    color:#fff;
+}
+
+.sync-time,.booking-meta,.member-meta{
+    font-size:12px;
+    color:#8f8f8f;
+    margin-top:4px;
+}
+
+.sync-status{
+    font-size:12px;
+    font-weight:700;
+    padding:7px 12px;
+    border-radius:20px;
+    text-transform:uppercase;
+}
+
+.sync-status.present{
+    background:rgba(0,255,102,.12);
+    color:#00ff66;
+}
+
+.sync-status.absent{
+    background:rgba(255,77,77,.12);
+    color:#ff4d4d;
+}
+
+.booking-badge{
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:700;
+    background:rgba(0,229,255,.12);
+    color:#00e5ff;
+    text-transform:uppercase;
+}
+
+.member-card{
+    gap:14px;
+}
+
+.member-avatar{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#ff3131,#7a0000);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    font-size:16px;
+}
+
+.member-info{
+    flex:1;
+}
+
+.member-badge{
+    font-size:12px;
+    font-weight:700;
+    color:#ff3131;
+}
+
+.empty-box{
+    text-align:center;
+    color:#888;
+    padding:20px;
+}
+
+@media(max-width:1000px){
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+#toast-container{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:99999;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.toast{
+    min-width:260px;
+    max-width:340px;
+    padding:14px 18px;
+    border-radius:12px;
+    color:#fff;
+    font-weight:700;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    opacity:0;
+    transform:translateX(40px);
+    transition:all .35s ease;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(0);
+}
+
+.toast.success{
+    background:linear-gradient(135deg,#00c853,#009624);
+}
+
+#toast-container{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:99999;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.toast{
+    min-width:260px;
+    max-width:340px;
+    padding:14px 18px;
+    border-radius:12px;
+    color:#fff;
+    font-weight:700;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    opacity:0;
+    transform:translateX(40px);
+    transition:all .35s ease;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(0);
+}
+
+.toast.success{
+    background:linear-gradient(135deg,#00c853,#009624);
+}
+
+.toast.warning{
+    background:linear-gradient(135deg,#ff9800,#ef6c00);
+}
+
+.toast.error{
+    background:linear-gradient(135deg,#ff1744,#d50000);
+}
+
+body{
+    margin:0;
+    padding:0;
+    overflow-x:hidden;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo"> <i class="fa-solid fa-dumbbell"></i> FIT HUB</div>
+        <a href="/admin"><i class="fa fa-chart-line"></i> Dashboard</a>
+        <a href="/admin_members"><i class="fa fa-users"></i> Members</a>
+        <a href="/admin_trainers"><i class="fa fa-user-tie"></i> Trainers</a>
+        <a href="/admin_classes"><i class="fa fa-dumbbell"></i> Classes</a>
+        <a href="/admin_payments"><i class="fa fa-credit-card"></i> Payment Approvals</a>
+        <a href="/admin_attendance"><i class="fa fa-calendar"></i> Attendance</a>
+        <a href="/admin_reports"><i class="fa fa-file"></i> Reports</a>
+        <a href="/admin_notifications" class="alert-link">
+    <i class="fa fa-bell"></i> Alerts
+    {% if alerts_count and alerts_count > 0 %}
+        <span class="alert-dot"></span>
+    {% endif %}
+</a>
+        <a href="/admin_store"><i class="fa fa-store"></i> Store</a>
+        <a href="/admin_videos"><i class="fa fa-gear"></i> Home workout videos</a>
+        <a href="/admin_settings"><i class="fa fa-gear"></i> Settings</a>
+        <a href="/admin/recovery-requests"><i class="fa-solid fa-key"></i> Recovery Requests</a>
+        <a href="/logout"><i class="fa fa-sign-out"></i> Logout</a>
+    </div>
+
+    <div class="main">
+
+        <div class="top">
+            <div class="top-title">Admin Dashboard</div>
+            <div class="profile">
+                <i class="fa fa-user"></i>
+                <div class="dropdown">
+                    <a href="/admin_account">Account</a>
+                    <a href="/admin_settings">Settings</a>
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="cards">
+            <div class="card">
+                <h3><i class="fa fa-users"></i> Total Members</h3>
+                <div class="counter">{{total_members}}</div>
+            </div>
+            <div class="card">
+                <h3><i class="fa fa-user-tie"></i> Trainers</h3>
+                <div class="counter">{{total_trainers}}</div>
+            </div>
+            <div class="card">
+                <h3><i class="fa fa-chart-pie"></i> Revenue</h3>
+                <div class="counter">₹{{revenue}}</div>
+            </div>
+            <div class="card">
+                <h3><i class="fa fa-clock"></i> Pending</h3>
+                <div class="counter">{{pending}}</div>
+            </div>
+        </div>
+
+        <div class="cyber-grid">
+
+            <div class="cyber-panel">
+                <h2 class="cp-title"><i class="fa-solid fa-user-plus"></i> Provision New Member ID</h2>
+
+
+                <form action="/admin_create_member" method="POST" class="cyber-form">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" name="name" class="cyber-input" placeholder="John Doe" required>
+                    </div>
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="text" name="phone" class="cyber-input" placeholder="+91 0000000000" required>
+                    </div>
+                    <div class="full-width">
+                        <label>Email Address (Login ID)</label>
+                        <input type="email" name="email" class="cyber-input" placeholder="johndoe@email.com" required>
+                    </div>
+                    <div>
+                        <label>Temporary Password</label>
+                        <input type="password" name="password" class="cyber-input" placeholder="••••••••" required>
+                    </div>
+                    <div>
+                        <label>Initial Membership Plan</label>
+                        <select name="plan" class="cyber-input" required>
+                            <option value="Basic">Basic (₹1,499)</option>
+                            <option value="Premium">Premium (₹2,499)</option>
+                            <option value="Elite">Elite (₹4,999)</option>
+                        </select>
+                    </div>
+                    <div class="full-width">
+                        <button type="submit" class="cyber-btn">
+                            <i class="fa-solid fa-fingerprint"></i> Provision Member ID
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="cyber-panel">
+                <h2 class="cp-title"><i class="fa-solid fa-satellite-dish"></i> Live Member Feed</h2>
+
+                <ul class="feed-list">
+                    {% if activity_feed %}
+                    {% for log in activity_feed %}
+                    <li class="feed-item">
+                        <div>
+                            <div class="feed-name">{{log.name}}</div>
+                            <div class="feed-date">Registered: {{log.join_date}}</div>
+                        </div>
+                        <div class="feed-plan">{{log.plan}}</div>
+                    </li>
+                    {% endfor %}
+                    {% else %}
+                    <div class="empty-feed">No recent member activity detected.</div>
+                    {% endif %}
+                </ul>
+
+                <div class="feed-link-wrap">
+                    <a href="/admin_members" class="feed-link">
+                        <i class="fa-solid fa-eye"></i> VIEW ALL MEMBERS
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="dashboard-grid">
+
+    <div class="dash-panel">
+        <div class="dash-title">
+            <i class="fa fa-fingerprint"></i> Recent Attendance Sync
+        </div>
+
+        <div class="sync-list">
+            {% for row in attendance[:5] %}
+            <div class="sync-card">
+                <div>
+                    <div class="sync-name">{{ row.member_name }}</div>
+                    <div class="sync-time">{{ row.date }} • {{ row.time if row.time else "N/A" }}</div>
+                </div>
+                <div class="sync-status {{ row.status|lower }}">{{ row.status }}</div>
+            </div>
+            {% else %}
+            <div class="empty-box">No attendance activity</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="dash-panel">
+        <div class="dash-title">
+            <i class="fa fa-user-tie"></i> Trainer Bookings
+        </div>
+
+        <div class="booking-list">
+            {% for b in trainer_bookings[:5] %}
+            <div class="booking-card">
+                <div>
+                    <div class="booking-name">{{ b.trainer_name }}</div>
+                    <div class="booking-meta">{{ b.member_name }} • {{ b.date }} • {{ b.time if b.time else "N/A" }}</div>
+                </div>
+                <div class="booking-badge">{{ b.status }}</div>
+            </div>
+            {% else %}
+            <div class="empty-box">No trainer bookings</div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+<div class="dash-panel full-panel">
+    <div class="dash-title">
+        <i class="fa fa-users"></i> Live Member Feed
+    </div>
+
+    <div class="member-feed">
+        {% for m in members[:6] %}
+        <div class="member-card">
+            <div class="member-avatar">{{ m.name[0] }}</div>
+            <div class="member-info">
+                <div class="member-name">{{ m.name }}</div>
+                <div class="member-meta">{{ m.plan }} • {{ m.payment_status }}</div>
+            </div>
+            <div class="member-badge">FIT-HUB</div>
+        </div>
+        {% else %}
+        <div class="empty-box">No members found</div>
+        {% endfor %}
+    </div>
+</div>
+
+    </div>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const profile = document.querySelector(".profile");
+    const dropdown = document.querySelector(".dropdown");
+
+    if (profile && dropdown) {
+        profile.addEventListener("click", function (e) {
+            e.stopPropagation();
+            dropdown.classList.toggle("show");
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!profile.contains(e.target)) {
+                dropdown.classList.remove("show");
+            }
+        });
+    }
+});
+</script>
+
+<div id="toast-container"></div>
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const toastContainer = document.getElementById("toast-container");
+
+    {% for category, message in messages %}
+    const toast = document.createElement("div");
+    toast.className = "toast {{ category }}";
+    toast.innerText = "{{ message }}";
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add("show");
+    }, 100);
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 400);
+    }, 3000);
+    {% endfor %}
+});
+</script>
+{% endif %}
+{% endwith %}
+
+</body>
+
+</html>

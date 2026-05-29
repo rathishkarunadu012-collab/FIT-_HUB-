@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+<style>
+:root{
+    --surface:rgba(10,13,28,.92);
+    --border:rgba(255,255,255,.10);
+    --accent:#ff2e61;
+    --accent-2:#a564ff;
+    --text:#eef2ff;
+    --muted:#9ea7c4;
+    --shadow:0 35px 100px rgba(0,0,0,.34);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{
+    min-height:100vh;
+    color:var(--text);
+    background:url("/static/images/admin-bg.jpg") center/cover fixed no-repeat;
+    padding:28px;
+}
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.85));
+    z-index:-1;
+}
+.page{max-width:1180px;margin:auto;}
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+}
+.back-btn{
+    text-decoration:none;
+    color:#fff;
+    background:rgba(255,45,97,.14);
+    border:1px solid rgba(255,45,97,.22);
+    padding:10px 16px;
+    border-radius:14px;
+    font-weight:700;
+}
+.live-badge{
+    padding:8px 14px;
+    border-radius:999px;
+    background:rgba(165,100,255,.16);
+    font-size:.82rem;
+    font-weight:700;
+}
+.card,.panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:26px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(16px);
+}
+.hero{
+    display:grid;
+    grid-template-columns:320px 1fr;
+    gap:22px;
+    margin-bottom:24px;
+}
+.card{padding:24px;position:relative;overflow:hidden;}
+.card::before{
+    content:"";
+    position:absolute;
+    right:-24px;top:-24px;
+    width:120px;height:120px;
+    background:radial-gradient(circle, rgba(255,45,97,.20), transparent 55%);
+}
+.avatar{
+    width:96px;height:96px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:2.2rem;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    margin-bottom:18px;
+}
+h1,h2,h3{color:#fff}
+p{color:var(--muted)}
+.hero h1{font-size:2.2rem;margin-bottom:8px}
+.hero p{line-height:1.6}
+.badge{
+    display:inline-flex;
+    padding:8px 14px;
+    border-radius:999px;
+    background:rgba(255,45,97,.12);
+    margin-top:12px;
+    font-size:.82rem;
+    font-weight:700;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin:24px 0;
+}
+.stat{
+    padding:20px;
+    border-radius:22px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.06);
+}
+.stat h3{font-size:.95rem;margin-bottom:10px}
+.value{font-size:2rem;font-weight:800;color:#fff}
+.panel{padding:24px}
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+.info-box{
+    padding:18px;
+    border-radius:20px;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+}
+.info-box span{display:block;color:var(--muted);font-size:.85rem;margin-bottom:6px}
+.info-box strong{color:#fff;font-size:1rem}
+@media(max-width:980px){
+    .hero,.grid,.info-grid{grid-template-columns:1fr;}
+    .topbar{flex-direction:column;gap:12px;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+    <div class="topbar">
+        <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+        <div class="live-badge">Live Profile Sync</div>
+    </div>
+
+    <div class="hero">
+        <div class="card">
+            <div class="avatar">{{ member_name[0] }}</div>
+            <h2>{{ member_name }}</h2>
+            <p>{{ member_email }}</p>
+            <div class="badge">{{ member_status }}</div>
+        </div>
+
+        <div class="card">
+            <h1>Member Identity Dashboard</h1>
+            <p>Track your live membership, health profile, attendance and fitness identity in one premium dashboard.</p>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="stat"><h3>Membership</h3><div class="value">{{ member_plan }}</div></div>
+        <div class="stat"><h3>BMI</h3><div class="value">{{ member_bmi }}</div></div>
+        <div class="stat"><h3>Streak</h3><div class="value">{{ member_streak }}</div></div>
+        <div class="stat"><h3>Attendance</h3><div class="value">{{ attendance_rate }}%</div></div>
+    </div>
+
+    <div class="panel">
+        <h2 style="margin-bottom:18px;">Live Member Details</h2>
+        <div class="info-grid">
+            <div class="info-box"><span>Full Name</span><strong>{{ member_name }}</strong></div>
+            <div class="info-box"><span>Email</span><strong>{{ member_email }}</strong></div>
+            <div class="info-box"><span>Membership Plan</span><strong>{{ member_plan }}</strong></div>
+            <div class="info-box"><span>Expiry Date</span><strong>{{ member_expiry }}</strong></div>
+            <div class="info-box"><span>Join Date</span><strong>{{ member_join }}</strong></div>
+            <div class="info-box"><span>Fitness Goal</span><strong>{{ member_goal }}</strong></div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

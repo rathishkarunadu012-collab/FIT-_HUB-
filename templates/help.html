@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help Center</title>
+<style>
+:root{
+    --surface:rgba(10,13,28,.92);
+    --border:rgba(255,255,255,.10);
+    --accent:#ff2e61;
+    --accent-2:#a564ff;
+    --text:#eef2ff;
+    --muted:#9ea7c4;
+    --shadow:0 35px 100px rgba(0,0,0,.34);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{
+    min-height:100vh;
+    color:var(--text);
+    background:url("/static/images/admin-bg.jpg") center/cover fixed no-repeat;
+    padding:28px;
+}
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.85));
+    z-index:-1;
+}
+.page{max-width:1180px;margin:auto;}
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+}
+.back-btn{
+    text-decoration:none;
+    color:#fff;
+    background:rgba(255,45,97,.14);
+    border:1px solid rgba(255,45,97,.22);
+    padding:10px 16px;
+    border-radius:14px;
+    font-weight:700;
+}
+.live{
+    padding:8px 14px;
+    border-radius:999px;
+    background:rgba(165,100,255,.16);
+    font-size:.82rem;
+    font-weight:700;
+}
+.hero,.card,.faq{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(16px);
+}
+.hero{padding:28px;margin-bottom:24px;}
+.hero h1{font-size:2.4rem;color:#fff;margin-bottom:10px}
+.hero p{color:var(--muted);line-height:1.7}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:24px;
+}
+.card,.faq{padding:22px}
+.card h3,.faq h3{color:#fff;margin-bottom:10px}
+.card p,.faq p{color:var(--muted);line-height:1.7}
+.faq-wrap{display:grid;gap:16px;}
+@media(max-width:980px){
+    .grid{grid-template-columns:1fr;}
+    .topbar{flex-direction:column;gap:12px;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+    <div class="topbar">
+        <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+        <div class="live">Support Online • Live</div>
+    </div>
+
+    <div class="hero">
+        <h1>Help Center</h1>
+        <p>Access live member support, FAQs, membership help, payment guidance and instant gym assistance.</p>
+    </div>
+
+    <div class="grid">
+        <div class="card"><h3>Membership Support</h3><p>Renew plans, upgrade membership and manage validity instantly.</p></div>
+        <div class="card"><h3>Payment Support</h3><p>Track invoices, payment history and resolve transaction issues.</p></div>
+        <div class="card"><h3>Trainer Support</h3><p>Manage trainer bookings, schedules and session assistance.</p></div>
+    </div>
+
+    <div class="faq-wrap">
+        {% for item in faqs %}
+        <div class="faq">
+            <h3>{{ item.q }}</h3>
+            <p>{{ item.a }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+</body>
+</html>

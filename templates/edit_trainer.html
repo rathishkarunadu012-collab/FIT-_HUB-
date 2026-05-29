@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Trainer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:#0a0f16;
+            color:#fff;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+        .box{
+            width:520px;
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:20px;
+            padding:28px;
+        }
+        h2{
+            color:#ff3131;
+            margin-bottom:20px;
+        }
+        form{
+            display:grid;
+            gap:14px;
+        }
+        input,select{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:rgba(255,255,255,.06);
+            color:#fff;
+        }
+        button{
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(135deg,#ff0000,#ff4747);
+            color:#fff;
+            font-weight:700;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Edit Trainer</h2>
+       <form method="POST">
+    <input type="text" name="name" value="{{ trainer.name }}" placeholder="Trainer Name" required>
+
+    <input type="text" name="phone" value="{{ trainer.phone }}" placeholder="Phone Number" required>
+
+    <input type="text" name="specialization" value="{{ trainer.specialization }}" placeholder="Specialization" required>
+
+    <input type="number" name="experience" value="{{ trainer.experience }}" placeholder="Experience (Years)" required>
+
+    <input type="number" name="salary" value="{{ trainer.salary }}" placeholder="Monthly Salary" required>
+
+    <select name="status" required>
+        <option value="Active" {% if trainer.status=="Active" %}selected{% endif %}>Active</option>
+        <option value="Inactive" {% if trainer.status=="Inactive" %}selected{% endif %}>Inactive</option>
+    </select>
+
+    <button type="submit">Update Trainer</button>
+</form>
+    </div>
+</body>
+</html>

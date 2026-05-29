@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainer Profile</title>
+    <style>
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:#0a0f16;
+            color:#fff;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+        .box{
+            width:500px;
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:20px;
+            padding:30px;
+        }
+        h1{
+            color:#ff3131;
+            margin-bottom:20px;
+        }
+        p{
+            margin:12px 0;
+            color:#ddd;
+            font-size:16px;
+        }
+        a{
+            display:inline-block;
+            margin-top:18px;
+            color:#00e5ff;
+            text-decoration:none;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>{{ trainer.name }}</h1>
+        <p><strong>Phone:</strong> {{ trainer.phone }}</p>
+        <p><strong>Specialization:</strong> {{ trainer.specialization }}</p>
+        <p><strong>Experience:</strong> {{ trainer.experience }} Years</p>
+        <p><strong>Salary:</strong> ₹{{ trainer.salary }}/month</p>
+        <p><strong>Status:</strong> {{ trainer.status }}</p>
+        <a href="/admin_trainers">← Back to Trainers</a>
+    </div>
+</body>
+</html>

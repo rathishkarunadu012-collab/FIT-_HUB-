@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT_HUB Women Workouts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+        body{
+            min-height:100vh;
+            background:url("/static/images/admin-bg.jpg") center/cover fixed no-repeat;
+            color:#fff;
+            padding:30px;
+            position:relative;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.58);
+            backdrop-filter:blur(6px);
+            z-index:-1;
+        }
+
+        html{
+    scroll-behavior:smooth;
+}
+
+.link-card{
+    text-decoration:none;
+    color:#fff;
+    display:block;
+    transition:.25s ease;
+}
+
+.link-card:hover{
+    transform:translateY(-6px);
+    background:rgba(255,255,255,.06);
+    border-color:rgba(255,46,46,.28);
+}
+
+        .container{
+            width:100%;
+            max-width:1180px;
+            margin:auto;
+            background:rgba(18,18,18,.55);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:28px;
+            backdrop-filter:blur(16px);
+            box-shadow:0 18px 45px rgba(0,0,0,.35);
+            padding:34px;
+        }
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-bottom:28px;
+        }
+
+        .back-btn{
+            color:#cfcfcf;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .back-btn:hover{color:#fff;}
+
+        .title h1{
+            font-size:2.2rem;
+            margin-bottom:8px;
+        }
+
+        .title p{
+            color:#bbb;
+        }
+
+        .live-badge{
+            padding:10px 16px;
+            border-radius:999px;
+            background:rgba(255,105,180,.10);
+            border:1px solid rgba(255,105,180,.18);
+            color:#ff87c5;
+            font-weight:700;
+            font-size:.85rem;
+        }
+
+        .hero-grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:18px;
+            margin-bottom:28px;
+        }
+
+        .hero-card{
+            padding:20px;
+            border-radius:22px;
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.06);
+        }
+
+        .hero-card i{
+            font-size:1.6rem;
+            color:#ff69b4;
+            margin-bottom:12px;
+        }
+
+        .hero-card h3{
+            margin-bottom:8px;
+        }
+
+        .hero-card p{
+            color:#bbb;
+            font-size:.92rem;
+            line-height:1.6;
+        }
+
+        .section-title{
+            margin:18px 0 18px;
+            font-size:1.4rem;
+            color:#fff;
+        }
+
+        .video-grid{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:20px;
+        }
+
+        .video-card{
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:22px;
+            overflow:hidden;
+        }
+
+        .video-card iframe{
+            width:100%;
+            height:250px;
+            border:none;
+        }
+
+        .video-info{
+            padding:16px;
+        }
+
+        .video-info h3{
+            margin-bottom:8px;
+            color:#fff;
+        }
+
+        .video-info p{
+            color:#bbb;
+            font-size:.9rem;
+        }
+
+        @media(max-width:900px){
+            .hero-grid,.video-grid{grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="topbar">
+        <a href="javascript:history.back()" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+
+        <div class="title">
+            <h1><i class="fa-solid fa-heart-pulse" style="color:#ff69b4;"></i> Women Workout Hub</h1>
+            <p>Focused routines for fat loss, flexibility and lower body strength</p>
+        </div>
+
+        <div class="live-badge">
+            <i class="fa-solid fa-bolt"></i> Live Workout Access
+        </div>
+    </div>
+
+    <div class="hero-grid">
+    <a href="#fatburn" class="hero-card link-card">
+        <i class="fa-solid fa-fire"></i>
+        <h3>Fat Burn</h3>
+        <p>High intensity workouts to burn calories and improve endurance.</p>
+    </a>
+
+    <a href="#musclebuild" class="hero-card link-card">
+        <i class="fa-solid fa-dumbbell"></i>
+        <h3>Muscle Build</h3>
+        <p>Strength focused routines to build lean muscle and power.</p>
+    </a>
+
+    <a href="#coreabs" class="hero-card link-card">
+        <i class="fa-solid fa-bolt"></i>
+        <h3>Core & Abs</h3>
+        <p>Targeted core workouts for stronger abs and athletic stability.</p>
+    </a>
+</div>
+
+    <h2 class="section-title">Featured Workouts</h2>
+
+    <div class="video-grid">
+        <div class="video-grid">
+    <div class="video-card" id="fatburn">
+        <iframe src="https://www.youtube.com/embed/IT94xC35u6k" allowfullscreen></iframe>
+        <div class="video-info">
+            <h3>Fat Burn Blast</h3>
+            <p>High calorie burn session for endurance and conditioning.</p>
+        </div>
+    </div>
+
+    <div class="video-card" id="musclebuild">
+        <iframe src="https://www.youtube.com/embed/UBMk30rjy0o" allowfullscreen></iframe>
+        <div class="video-info">
+            <h3>Muscle Builder</h3>
+            <p>Upper body focused strength workout for size and power.</p>
+        </div>
+    </div>
+
+    <div class="video-card" id="coreabs">
+        <iframe src="https://www.youtube.com/embed/U0bhE67HuDY" allowfullscreen></iframe>
+        <div class="video-info">
+            <h3>Abs Workout</h3>
+            <p>Core strengthening routine for abs definition and stability.</p>
+        </div>
+    </div>
+
+    <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/IT94xC35u6k" allowfullscreen></iframe>
+        <div class="video-info">
+            <h3>Endurance Circuit</h3>
+            <p>Boost stamina and improve full body conditioning.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

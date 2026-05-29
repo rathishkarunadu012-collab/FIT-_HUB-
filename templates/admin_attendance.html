@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIT_HUB Attendance</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:url("{{ url_for('static', filename='images/admin-bg.jpg') }}") no-repeat center center fixed;
+    background-size:cover;color:#fff;padding:30px;
+}
+body::before{
+    content:"";position:fixed;inset:0;background:rgba(0,0,0,.78);
+    backdrop-filter:blur(6px);z-index:-1;
+}
+.wrap{
+    width:94%;max-width:1350px;margin:auto;
+    background:rgba(10,14,20,.94);
+    border:1px solid rgba(255,49,49,.16);
+    border-radius:26px;padding:30px;
+}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.title{font-size:30px;font-weight:800;color:#ff3131}
+.back-btn{color:#bbb;text-decoration:none;font-weight:600}
+.stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;
+}
+.card{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:18px;padding:18px;
+}
+.card h4{color:#888;font-size:12px;margin-bottom:10px;text-transform:uppercase}
+.card p{font-size:28px;font-weight:800}
+.table-box{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:20px;padding:20px;
+}
+table{width:100%;border-collapse:collapse}
+th{
+    background:rgba(255,0,0,.08);
+    color:#ff3131;
+    padding:14px;text-align:left;
+}
+td{
+    padding:14px;border-top:1px solid rgba(255,255,255,.06);
+}
+.present{color:#00ff66;font-weight:700}
+.absent{color:#ff4d4d;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="top">
+        <a href="/admin" class="back-btn"><i class="fa fa-arrow-left"></i> Back To Admin</a>
+        <div class="title">Attendance Control Center</div>
+    </div>
+
+    <div class="stats">
+    <div class="card"><h4>Total Logs</h4><p>{{ total_logs }}</p></div>
+    <div class="card"><h4>Present Today</h4><p>{{ present_today }}</p></div>
+    <div class="card"><h4>Absent Today</h4><p>{{ absent_today }}</p></div>
+    <div class="card"><h4>Attendance Rate</h4><p>{{ attendance_rate }}%</p></div>
+</div>
+    <div class="table-box">
+        <table>
+            <tr>
+    <th>Member</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Status</th>
+</tr>
+            {% for row in attendance %}
+            <tr>
+                <td>{{ row.member_name }}</td>
+                <td>{{ row.date }}</td>
+                <td>{{ row.time }}</td>
+                <td class="{{ row.status|lower }}">{{ row.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+</body>
+</html>

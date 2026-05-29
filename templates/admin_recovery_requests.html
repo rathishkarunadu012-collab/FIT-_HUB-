@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recovery Requests</title>
+    <style>
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:#050505;
+            color:white;
+            padding:28px;
+        }
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:16px;
+            margin-bottom:28px;
+        }
+
+        .topbar-left h1{
+            color:#ff3b3b;
+            font-size:2.4rem;
+            margin-bottom:8px;
+        }
+
+        .topbar-left p{
+            color:#9c9c9c;
+            font-size:1rem;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:14px;
+            padding:10px 16px;
+            border-radius:12px;
+            background:rgba(255,255,255,.05);
+            border:1px solid rgba(255,255,255,.08);
+            color:white;
+            text-decoration:none;
+            font-size:.92rem;
+        }
+
+        .back-btn:hover{
+            background:rgba(255,255,255,.10);
+        }
+
+        .security-badge{
+            padding:12px 18px;
+            border-radius:14px;
+            background:rgba(124,58,237,.14);
+            border:1px solid rgba(124,58,237,.24);
+            color:#c084fc;
+            font-weight:700;
+        }
+
+        .stats{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:18px;
+            margin-bottom:30px;
+        }
+
+        .stat-card{
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:20px;
+            padding:22px;
+        }
+
+        .stat-card span{
+            display:block;
+            color:#9a9a9a;
+            font-size:.85rem;
+            margin-bottom:10px;
+            text-transform:uppercase;
+        }
+
+        .stat-card strong{
+            font-size:2rem;
+            color:white;
+        }
+
+        .request-list{
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+        }
+
+        .request-card{
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:22px;
+            padding:22px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:18px;
+        }
+
+        .request-left{
+            display:flex;
+            align-items:center;
+            gap:16px;
+        }
+
+        .avatar{
+            width:56px;
+            height:56px;
+            border-radius:50%;
+            background:linear-gradient(135deg,#ff2e2e,#b30000);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:1.3rem;
+            font-weight:800;
+        }
+
+        .request-meta h3{
+            font-size:1.05rem;
+            margin-bottom:4px;
+        }
+
+        .request-meta p{
+            color:#a5a5a5;
+            font-size:.92rem;
+        }
+
+        .status-pill{
+            display:inline-block;
+            margin-top:8px;
+            padding:8px 12px;
+            border-radius:999px;
+            background:rgba(255,180,0,.12);
+            color:#ffcc66;
+            font-size:.78rem;
+            font-weight:700;
+        }
+
+        .request-right a{
+            padding:12px 18px;
+            border-radius:12px;
+            background:linear-gradient(135deg,#7c3aed,#9333ea);
+            color:white;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .request-right a:hover{
+            opacity:.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="topbar-left">
+        <h1>Recovery Requests</h1>
+        <p>Admin security console for member password recovery and account access control.</p>
+        <a href="/admin_dashboard" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <div class="security-badge">Security Recovery Console</div>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <span>Total Requests</span>
+        <strong>{{ recovery_requests|length }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Pending</span>
+        <strong>{{ recovery_requests|selectattr("status","equalto","Pending")|list|length }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Admin Access</span>
+        <strong>LIVE</strong>
+    </div>
+</div>
+
+<div class="request-list">
+    {% for req in recovery_requests %}
+    <div class="request-card">
+        <div class="request-left">
+            <div class="avatar">{{ req.email[0]|upper }}</div>
+            <div class="request-meta">
+                <h3>{{ req.email }}</h3>
+                <p>Member Recovery Access Request</p>
+                <span class="status-pill">{{ req.status }}</span>
+            </div>
+        </div>
+
+        <div class="request-right">
+            <a href="/admin/reset-member-password/{{ req.member_id }}">Set Password</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

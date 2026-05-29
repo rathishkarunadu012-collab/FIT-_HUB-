@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT_HUB Workout Videos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:url("{{ url_for('static', filename='images/admin-bg.jpg') }}") no-repeat center center fixed;
+            background-size:cover;
+            color:#fff;
+            min-height:100vh;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.76);
+            backdrop-filter:blur(6px);
+            z-index:-1;
+        }
+
+        .container{
+            width:94%;
+            max-width:1450px;
+            margin:30px auto;
+            background:rgba(8,12,18,.92);
+            border:1px solid rgba(255,49,49,.18);
+            border-radius:26px;
+            padding:30px;
+            box-shadow:0 0 35px rgba(255,49,49,.08);
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:24px;
+        }
+
+        .back-btn{
+            color:#cfcfcf;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .back-btn:hover{color:#fff}
+
+        .page-title{
+            font-size:30px;
+            font-weight:800;
+            color:#ff3131;
+        }
+
+        .stats{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:16px;
+            margin-bottom:24px;
+        }
+
+        .stat-card{
+            background:rgba(255,255,255,.03);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:18px;
+            padding:18px;
+        }
+
+        .stat-title{
+            color:#8f8f8f;
+            font-size:12px;
+            text-transform:uppercase;
+            margin-bottom:10px;
+        }
+
+        .stat-value{
+            font-size:28px;
+            font-weight:800;
+        }
+
+        .main-grid{
+            display:grid;
+            grid-template-columns:1fr 1.35fr;
+            gap:22px;
+        }
+
+        .panel{
+            background:rgba(255,255,255,.03);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:20px;
+            padding:24px;
+        }
+
+        .panel-title{
+            font-size:20px;
+            font-weight:700;
+            color:#ff3131;
+            margin-bottom:18px;
+            text-transform:uppercase;
+        }
+
+        .form-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:14px;
+        }
+
+        .full{grid-column:span 2;}
+
+        input, select{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:rgba(255,255,255,.06);
+            color:#fff;
+            outline:none;
+        }
+
+        input::placeholder{color:#aaa}
+        select option{background:#0b0f14;color:#fff}
+
+        .btn{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(135deg,#ff0000,#ff4747);
+            color:#fff;
+            font-weight:700;
+            cursor:pointer;
+        }
+
+        .video-list{
+            display:flex;
+            flex-direction:column;
+            gap:16px;
+        }
+
+        .video-card{
+            display:flex;
+            gap:16px;
+            background:rgba(0,0,0,.22);
+            border:1px solid rgba(255,255,255,.05);
+            border-radius:18px;
+            padding:14px;
+            align-items:center;
+        }
+
+        .thumb{
+            width:180px;
+            height:100px;
+            border-radius:12px;
+            border:none;
+            flex-shrink:0;
+        }
+
+        .video-info{
+            flex:1;
+        }
+
+        .video-info h4{
+            font-size:16px;
+            margin-bottom:8px;
+            color:#fff;
+        }
+
+        .meta{
+            font-size:13px;
+            color:#9a9a9a;
+            margin-bottom:10px;
+        }
+
+        .tag{
+            display:inline-block;
+            padding:6px 10px;
+            border-radius:20px;
+            font-size:11px;
+            font-weight:700;
+            text-transform:uppercase;
+            margin-right:8px;
+        }
+
+        .men{background:rgba(0,229,255,.12);color:#00e5ff}
+        .women{background:rgba(255,0,128,.12);color:#ff4da6}
+
+        .mini-btn{
+            padding:8px 12px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:12px;
+            font-weight:700;
+        }
+
+        .danger{
+            background:transparent;
+            border:1px solid #ff3131;
+            color:#ff3131;
+        }
+
+        @media(max-width:1100px){
+            .stats{grid-template-columns:repeat(2,1fr)}
+            .main-grid{grid-template-columns:1fr}
+        }
+
+        @media(max-width:700px){
+            .stats{grid-template-columns:1fr}
+            .form-grid{grid-template-columns:1fr}
+            .full{grid-column:span 1;}
+            .video-card{flex-direction:column;align-items:flex-start}
+            .thumb{width:100%}
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <a href="/admin" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back To Admin</a>
+        <div class="page-title">Workout Video Center</div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-title">Total Videos</div>
+            <div class="stat-value">{{ total_videos if total_videos else 0 }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">Men Videos</div>
+            <div class="stat-value">{{ men_videos if men_videos else 0 }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">Women Videos</div>
+            <div class="stat-value">{{ women_videos if women_videos else 0 }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">Categories</div>
+            <div class="stat-value">{{ categories_count if categories_count else 0 }}</div>
+        </div>
+    </div>
+
+    <div class="main-grid">
+
+        <div class="panel">
+            <div class="panel-title">Add Workout Video</div>
+
+            <form method="POST" action="/admin_videos" class="form-grid">
+                <select name="target_gender" required>
+                    <option value="men">Men</option>
+                    <option value="women">Women</option>
+                </select>
+
+                <input type="text" name="category" placeholder="Category (Fat Burn, Yoga...)" required>
+
+                <input type="text" name="title" class="full" placeholder="Video Title" required>
+
+                <input type="text" name="youtube_embed_url" class="full" placeholder="Youtube Embed URL" required>
+
+                <button type="submit" class="btn full"><i class="fa fa-plus"></i> Add Video</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Current Workout Videos</div>
+
+            <div class="video-list">
+                {% for v in videos %}
+                <div class="video-card">
+                    <iframe class="thumb" src="{{ v.youtube_embed_url }}" allowfullscreen></iframe>
+
+                    <div class="video-info">
+                        <h4>{{ v.title }}</h4>
+                        <div class="meta">
+                            <span class="tag {{ v.target_gender }}">{{ v.target_gender }}</span>
+                            <span class="tag" style="background:rgba(255,170,0,.12);color:#ffaa00;">{{ v.category }}</span>
+                        </div>
+                        <div style="font-size:12px;color:#8f8f8f;">{{ v.youtube_embed_url }}</div>
+                    </div>
+
+                    <form action="/admin_delete_video/{{ v.id }}" method="POST">
+                        <button class="mini-btn danger"><i class="fa fa-trash"></i> Delete</button>
+                    </form>
+                </div>
+                {% else %}
+                <div style="text-align:center;color:#999;padding:20px;">No workout videos added yet</div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

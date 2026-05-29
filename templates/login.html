@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GYM_UNIT Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:url("https://i.pinimg.com/1200x/d4/da/da/d4dadada18e2d7a4ca2b817ec04191f2.jpg");
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+            height:100vh;
+        }
+
+        body::before{
+            content:"";
+            position:absolute;
+            top:0;
+            left:0;
+            right:0;
+            bottom:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.6);
+            backdrop-filter:blur(5px);
+            z-index:-1;
+        }
+
+        .overlay{
+            width:100%;
+            height:100%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .login-box{
+            background:rgba(255,255,255,0.10);
+            backdrop-filter:blur(20px);
+            padding:45px;
+            border-radius:25px;
+            width:420px;
+            color:white;
+            text-align:center;
+            border:1px solid rgba(255,255,255,0.2);
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.9),
+                0 0 30px rgba(255,0,0,0.3);
+            animation:fade .7s;
+        }
+
+        @keyframes fade{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+            }
+        }
+
+        .logo{
+            font-size:30px;
+            font-weight:bold;
+            color:#ff2e2e;
+        }
+
+        .logo img{
+            width:100px;
+            height:100px;
+            border-radius:50%;
+            border:3px solid red;
+            margin-top:10px;
+        }
+
+        .role{
+            display:flex;
+            gap:15px;
+            margin:20px 0;
+        }
+
+        .role div{
+            flex:1;
+            padding:15px;
+            border-radius:12px;
+            border:1px solid rgba(255,255,255,0.3);
+            cursor:pointer;
+            background:rgba(0,0,0,0.3);
+        }
+
+        .role div.active{
+            background:red;
+        }
+
+        .input-box{
+            position:relative;
+        }
+
+        .input-box input{
+            width:100%;
+            padding:14px;
+            margin:10px 0;
+            border:none;
+            border-radius:10px;
+            background:white;
+        }
+
+        .input-box i{
+            position:absolute;
+            right:15px;
+            top:24px;
+            color:red;
+            cursor:pointer;
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            margin-top:15px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(45deg,#ff0000,#990000);
+            color:white;
+            font-size:17px;
+            cursor:pointer;
+            transition:.25s ease;
+        }
+
+        button:hover{
+            transform:scale(1.04);
+        }
+
+        
+
+        .error-popup{
+            position:fixed;
+            top:20px;
+            right:20px;
+            background:red;
+            color:white;
+            padding:15px 25px;
+            border-radius:10px;
+            box-shadow:0 0 15px rgba(255,0,0,0.5);
+            animation:slide .4s;
+        }
+
+        @keyframes slide{
+            from{
+                transform:translateX(200px);
+                opacity:0;
+            }
+            to{
+                transform:translateX(0);
+            }
+        }
+        .recovery-links{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-top:18px;
+    align-items:center;
+}
+
+.member-recovery{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    padding:12px 18px;
+    border-radius:12px;
+    background:rgba(255,140,0,0.12);
+    border:1px solid rgba(255,140,0,0.35);
+    color:#ff9f1a;
+    font-weight:700;
+    text-decoration:none;
+    transition:0.3s ease;
+}
+
+.member-recovery:hover{
+    background:#ff9f1a;
+    color:#fff;
+    box-shadow:0 0 18px rgba(255,140,0,0.4);
+    transform:translateY(-2px);
+}
+
+       .admin-recovery-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    padding:12px 18px;
+    border-radius:12px;
+    background:rgba(255,140,0,0.12);
+    border:1px solid rgba(255,140,0,0.35);
+    color:#ff9f1a;
+    font-weight:700;
+    text-decoration:none;
+    transition:0.3s ease;
+}
+
+.admin-recovery-link:hover{
+    background:#ff9f1a;
+    color:#fff;
+    box-shadow:0 0 18px rgba(255,140,0,0.4);
+    transform:translateY(-2px);
+}
+    </style>
+
+    <script>
+        function togglePassword(){
+            let pass = document.getElementById("password");
+            if(pass.type === "password"){
+                pass.type = "text";
+            } else {
+                pass.type = "password";
+            }
+        }
+
+        function selectRole(role){
+
+    document.getElementById("member").classList.remove("active");
+    document.getElementById("admin").classList.remove("active");
+
+    document.getElementById(role).classList.add("active");
+
+    document.getElementById("role_input").value = role;
+
+    // SHOW/HIDE RECOVERY LINKS
+    if(role === "member"){
+
+        document.getElementById("member-reset").style.display = "inline-flex";
+        document.getElementById("admin-reset").style.display = "none";
+
+    }else{
+
+        document.getElementById("member-reset").style.display = "none";
+        document.getElementById("admin-reset").style.display = "inline-flex";
+
+    }
+}
+        
+    </script>
+</head>
+<body>
+
+<div class="overlay">
+    <div class="login-box">
+
+        <div class="logo">
+            <i class="fa-solid fa-dumbbell"></i> FIT HUB
+            <br>
+            <img src="static/images/logo.jpg.avif">
+        </div>
+
+        <h2>Welcome Back</h2>
+        <p>Login to access your fitness dashboard</p>
+
+        <div class="role">
+            <div id="member" class="active" onclick="selectRole('member')">
+                <i class="fa-solid fa-user"></i>
+                <br>
+                Member
+            </div>
+
+            <div id="admin" onclick="selectRole('admin')">
+                <i class="fa-solid fa-user-shield"></i>
+                <br>
+                Admin
+            </div>
+        </div>
+
+        <form action="/login" method="POST">
+            <input type="hidden" id="role_input" name="role" value="member">
+
+            <div class="input-box">
+                <input type="text" name="email" placeholder="Email" required>
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <i class="fa-solid fa-eye" onclick="togglePassword()"></i>
+            </div>
+
+            <button type="submit">Login</button>
+<div class="recovery-links">
+
+    <a href="/recover-member"
+       class="member-recovery"
+       id="member-reset">
+
+        <i class="fa-solid fa-user"></i>
+        Member Password Reset
+    </a>
+
+    <a href="/admin_forgot_password"
+       class="admin-recovery-link"
+       id="admin-reset"
+       style="display:none;">
+
+        <i class="fa-solid fa-shield-halved"></i>
+        Admin Recovery Portal
+    </a>
+
+</div>
+            
+
+    </div>
+</div>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div class="error-popup">
+    {{ messages[0] }}
+</div>
+
+<script>
+    setTimeout(function(){
+        let popup = document.querySelector(".error-popup");
+        if(popup){
+            popup.style.display = "none";
+        }
+    }, 2500);
+</script>
+{% endif %}
+{% endwith %}
+
+</body>
+</html>

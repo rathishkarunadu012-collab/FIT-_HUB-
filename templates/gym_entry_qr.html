@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT_HUB Gym Entry QR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:url("/static/images/admin-bg.jpg") center/cover fixed no-repeat;
+            color:#fff;
+            padding:30px;
+            position:relative;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.72);
+            backdrop-filter:blur(8px);
+            z-index:-1;
+        }
+
+        .container{
+            width:100%;
+            max-width:1100px;
+            margin:auto;
+            background:rgba(15,15,15,.62);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:28px;
+            backdrop-filter:blur(18px);
+            box-shadow:0 18px 45px rgba(0,0,0,.35);
+            padding:34px;
+        }
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-bottom:28px;
+        }
+
+        .back-btn{
+            color:#ddd;
+            text-decoration:none;
+            font-weight:600;
+            padding:12px 16px;
+            border-radius:12px;
+            background:rgba(255,255,255,.05);
+            border:1px solid rgba(255,255,255,.08);
+        }
+
+        .back-btn:hover{
+            background:rgba(255,46,46,.12);
+            color:#fff;
+        }
+
+        .title h1{
+            font-size:2.3rem;
+            margin-bottom:8px;
+        }
+
+        .title p{
+            color:#bbb;
+        }
+
+        .live-badge{
+            padding:10px 16px;
+            border-radius:999px;
+            background:rgba(0,255,140,.10);
+            border:1px solid rgba(0,255,140,.18);
+            color:#00ff95;
+            font-weight:700;
+            font-size:.85rem;
+        }
+
+        .entry-grid{
+            display:grid;
+            grid-template-columns:1fr .9fr;
+            gap:24px;
+        }
+
+        .glass-card{
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:24px;
+            padding:24px;
+        }
+
+        .glass-card h3{
+            margin-bottom:18px;
+        }
+
+        .qr-box{
+            background:#fff;
+            border-radius:22px;
+            padding:22px;
+            width:100%;
+            max-width:360px;
+            margin:auto;
+            text-align:center;
+            box-shadow:0 12px 30px rgba(0,0,0,.22);
+        }
+
+        .qr-box img{
+            width:100%;
+            max-width:260px;
+            display:block;
+            margin:0 auto 14px;
+            border-radius:12px;
+        }
+
+        .qr-box h4{
+            color:#111;
+            font-size:1.1rem;
+            margin-bottom:6px;
+        }
+
+        .qr-box p{
+            color:#555;
+            font-size:.9rem;
+        }
+
+        .scan-status{
+            margin-top:18px;
+            text-align:center;
+            padding:12px;
+            border-radius:14px;
+            background:rgba(0,255,140,.08);
+            color:#00ff95;
+            font-weight:700;
+            border:1px solid rgba(0,255,140,.18);
+        }
+
+        .info-list{
+            display:grid;
+            gap:14px;
+        }
+
+        .info-item{
+            padding:16px;
+            border-radius:18px;
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.06);
+        }
+
+        .info-item span{
+            display:block;
+            color:#888;
+            font-size:.82rem;
+            margin-bottom:6px;
+        }
+
+        .info-item strong{
+            font-size:1rem;
+            color:#fff;
+        }
+
+        .tips{
+            margin-top:22px;
+            padding:18px;
+            border-radius:18px;
+            background:rgba(255,46,46,.06);
+            border:1px solid rgba(255,46,46,.14);
+        }
+
+        .tips h4{
+            color:#ff6b6b;
+            margin-bottom:10px;
+        }
+
+        .tips p{
+            color:#bbb;
+            line-height:1.7;
+            font-size:.92rem;
+        }
+
+        @media(max-width:900px){
+            .entry-grid{grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="topbar">
+        <a href="/dashboard" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+
+        <div class="title">
+            <h1><i class="fa-solid fa-qrcode" style="color:#00ff95;"></i> Gym Entry QR</h1>
+            <p>Scan this secure member QR at the front desk for instant FIT_HUB access</p>
+        </div>
+
+        <div class="live-badge">
+            <i class="fa-solid fa-bolt"></i> Live Entry Pass
+        </div>
+    </div>
+
+    <div class="entry-grid">
+
+        <!-- Left -->
+        <div class="glass-card">
+            <h3>Secure Member QR</h3>
+
+            <div class="qr-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data={{ qr_token }}" alt="Gym Entry QR">
+                <h4>FIT_HUB Access Pass</h4>
+                <p>Scan at reception to validate your entry.</p>
+            </div>
+
+            <div class="scan-status">
+                <i class="fa-solid fa-circle-check"></i> QR Ready for Entry Scan
+            </div>
+        </div>
+
+        <!-- Right -->
+        <div class="glass-card">
+            <h3>Entry Details</h3>
+
+            <div class="info-list">
+                <div class="info-item">
+                    <span>Member ID</span>
+                    <strong>{{ session.get('user', 'FIT_MEMBER') }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Access Status</span>
+                    <strong>Active Access</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Entry Type</span>
+                    <strong>General Member Access</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Scan Window</span>
+                    <strong>Valid for Today</strong>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4><i class="fa-solid fa-shield-halved"></i> Entry Security</h4>
+                <p>Your QR is uniquely generated for your active session. Present it at reception for secure access validation and smooth entry logging.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

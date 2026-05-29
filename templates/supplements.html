@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT_HUB Premium Supplements</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:url("/static/images/admin-bg.jpg") center/cover fixed no-repeat;
+            color:#fff;
+            min-height:100vh;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.74);
+            backdrop-filter:blur(5px);
+            z-index:-1;
+        }
+
+        a{text-decoration:none;color:inherit;}
+
+        .popup{
+            position:fixed;
+            top:28px;
+            right:28px;
+            background:rgba(10,30,18,.96);
+            color:#00ff9d;
+            border:1px solid rgba(0,255,157,.22);
+            padding:16px 18px;
+            border-radius:14px;
+            box-shadow:0 14px 30px rgba(0,0,0,.35);
+            display:none;
+            z-index:9999;
+            min-width:330px;
+            animation:slideIn .35s ease;
+        }
+
+        .popup i{margin-right:8px;}
+
+        @keyframes slideIn{
+            from{opacity:0;transform:translateY(-10px);}
+            to{opacity:1;transform:translateY(0);}
+        }
+
+        .hero{
+            padding:42px 5% 28px;
+            border-bottom:1px solid rgba(255,255,255,.08);
+        }
+
+        .hero-top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-bottom:34px;
+        }
+
+        .logo{
+            font-size:2rem;
+            font-weight:900;
+            letter-spacing:2px;
+        }
+
+        .logo span{color:#ff2e2e;}
+
+        .back-btn{
+            padding:12px 18px;
+            border-radius:12px;
+            background:rgba(255,255,255,.05);
+            border:1px solid rgba(255,255,255,.08);
+            color:#ddd;
+            transition:.3s;
+        }
+
+        .back-btn:hover{
+            background:rgba(255,46,46,.12);
+            color:#fff;
+        }
+
+        .hero-box{
+            max-width:900px;
+        }
+
+        .hero-box h1{
+            font-size:3.1rem;
+            line-height:1.08;
+            margin-bottom:14px;
+            text-transform:uppercase;
+            font-weight:900;
+        }
+
+        .hero-box p{
+            color:#cfcfcf;
+            line-height:1.8;
+            max-width:760px;
+        }
+
+        .section{
+            width:90%;
+            max-width:1250px;
+            margin:auto;
+            padding:50px 0 80px;
+        }
+
+        .section-title{
+            text-align:center;
+            font-size:2rem;
+            font-weight:800;
+            margin-bottom:30px;
+            text-transform:uppercase;
+        }
+
+        .product-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:24px;
+        }
+
+        .product-card{
+            background:rgba(15,15,15,.82);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:24px;
+            padding:22px;
+            text-align:center;
+            transition:.35s;
+            box-shadow:0 10px 30px rgba(0,0,0,.35);
+            display:flex;
+            flex-direction:column;
+        }
+
+        .product-card:hover{
+            transform:translateY(-10px);
+            border-color:rgba(255,46,46,.28);
+            box-shadow:0 16px 38px rgba(255,0,0,.18);
+        }
+
+        .product-card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+            border-radius:16px;
+            margin-bottom:16px;
+        }
+
+        .product-card h3{
+            font-size:1.08rem;
+            margin-bottom:10px;
+            min-height:52px;
+        }
+
+        .desc{
+            color:#aaa;
+            font-size:.92rem;
+            line-height:1.6;
+            min-height:50px;
+            margin-bottom:12px;
+        }
+
+        .price{
+            color:#00ff95;
+            font-size:1.1rem;
+            font-weight:700;
+            margin-bottom:8px;
+        }
+
+        .rating{
+            color:#ffcc33;
+            margin-bottom:16px;
+        }
+
+        .buy-btn{
+            width:100%;
+            padding:13px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(45deg,#ff2e2e,#ff5e5e);
+            color:#fff;
+            font-weight:700;
+            cursor:pointer;
+            transition:.3s;
+            margin-top:auto;
+        }
+
+        .buy-btn:hover{
+            transform:scale(1.02);
+            box-shadow:0 8px 18px rgba(255,0,0,.25);
+        }
+
+        .empty-box{
+            grid-column:1/-1;
+            text-align:center;
+            padding:40px;
+            border-radius:20px;
+            background:rgba(255,255,255,.03);
+            border:1px solid rgba(255,255,255,.06);
+            color:#aaa;
+        }
+
+        @media(max-width:900px){
+            .hero-box h1{font-size:2.4rem;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="popup" id="popupMsg">
+    <i class="fa-solid fa-circle-check"></i> Collect your supplement from desk.
+</div>
+
+<section class="hero">
+    <div class="hero-top">
+        <div class="logo">FIT_<span>HUB</span></div>
+        <a href="/dashboard" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+
+    <div class="hero-box">
+        <h1>Premium Supplement Store</h1>
+        <p>Power your performance with premium proteins, recovery blends and advanced daily supplements available exclusively for FIT_HUB members.</p>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Performance Nutrition</h2>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <img src="{{ product.image_url }}">
+            <h3>{{ product.name }}</h3>
+            <div class="desc">High-quality performance nutrition built for recovery, muscle support and elite daily training output.</div>
+            <div class="price">₹{{ product.price }}</div>
+            <div class="rating"><i class="fa-solid fa-star"></i> {{ product.rating }}</div>
+
+            <form action="/purchase_product/{{ product.id }}" method="POST" onsubmit="return buyNow(event)">
+                <button type="submit" class="buy-btn">
+                    <i class="fa-solid fa-cart-shopping"></i> Purchase
+                </button>
+            </form>
+        </div>
+        {% else %}
+        <div class="empty-box">
+            <h3><i class="fa-solid fa-store-slash"></i> Supplements are currently out of stock. Restocking in progress.</h3>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<script>
+function buyNow(e){
+    e.preventDefault();
+
+    const popup = document.getElementById("popupMsg");
+    popup.style.display = "block";
+
+    setTimeout(() => {
+        popup.style.display = "none";
+        e.target.submit();
+    }, 1800);
+
+    return false;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT_HUB AI Workout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:url("/static/images/admin-bg.jpg") center/cover fixed no-repeat;
+            color:#fff;
+            padding:30px;
+            position:relative;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.58);
+            backdrop-filter:blur(6px);
+            z-index:-1;
+        }
+
+        .container{
+            width:100%;
+            max-width:1150px;
+            margin:auto;
+            background:rgba(18,18,18,.55);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:28px;
+            backdrop-filter:blur(16px);
+            box-shadow:0 18px 45px rgba(0,0,0,.35);
+            padding:34px;
+        }
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-bottom:28px;
+        }
+
+        .back-btn{
+            color:#cfcfcf;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .back-btn:hover{color:#fff;}
+
+        .title h1{
+            font-size:2.2rem;
+            margin-bottom:8px;
+        }
+
+        .title p{
+            color:#bbb;
+        }
+
+        .live-badge{
+            padding:10px 16px;
+            border-radius:999px;
+            background:rgba(162,89,255,.10);
+            border:1px solid rgba(162,89,255,.18);
+            color:#caa8ff;
+            font-weight:700;
+            font-size:.85rem;
+        }
+
+        .ai-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:24px;
+        }
+
+        .glass-card{
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:24px;
+            padding:24px;
+        }
+
+        .glass-card h3{
+            margin-bottom:18px;
+        }
+
+        .form-group{
+            margin-bottom:16px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:8px;
+            color:#ccc;
+            font-size:.9rem;
+        }
+
+        .form-group select{
+            width:100%;
+            padding:14px;
+            border-radius:14px;
+            border:1px solid rgba(255,255,255,.08);
+            background:rgba(255,255,255,.05);
+            color:#fff;
+            outline:none;
+        }
+
+        .generate-btn{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:14px;
+            background:linear-gradient(45deg,#8a2eff,#c16bff);
+            color:#fff;
+            font-weight:700;
+            cursor:pointer;
+        }
+
+        .result-head{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:18px;
+        }
+
+        .ai-badge{
+            padding:8px 12px;
+            border-radius:999px;
+            font-size:.8rem;
+            font-weight:700;
+            background:rgba(162,89,255,.12);
+            color:#caa8ff;
+        }
+
+        .plan-box{
+            padding:18px;
+            border-radius:18px;
+            background:rgba(0,0,0,.18);
+            border:1px solid rgba(255,255,255,.06);
+            color:#ddd;
+            line-height:1.8;
+            min-height:320px;
+        }
+
+        .plan-box ul{
+            padding-left:0;
+            list-style:none;
+        }
+
+        .plan-box li{
+            padding:10px 0;
+            border-bottom:1px solid rgba(255,255,255,.06);
+        }
+
+        .plan-box li:last-child{
+            border-bottom:none;
+        }
+
+        .meta-grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:12px;
+            margin-top:18px;
+        }
+
+        .meta{
+            padding:16px;
+            border-radius:18px;
+            background:rgba(255,255,255,.04);
+            text-align:center;
+        }
+
+        .meta span{
+            display:block;
+            color:#999;
+            font-size:.82rem;
+            margin-bottom:8px;
+        }
+
+        .meta strong{
+            font-size:1.05rem;
+            color:#fff;
+        }
+
+        @media(max-width:900px){
+            .ai-grid{grid-template-columns:1fr;}
+            .meta-grid{grid-template-columns:1fr;}
+        }
+
+        /* ===== Global Visibility Fix ===== */
+input,
+select,
+textarea {
+    background: rgba(18,18,18,0.92) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.08) !important;
+    outline: none !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(255,255,255,0.55) !important;
+}
+
+select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+
+    background-image:
+        linear-gradient(45deg, transparent 50%, #ffffff 50%),
+        linear-gradient(135deg, #ffffff 50%, transparent 50%) !important;
+
+    background-position:
+        calc(100% - 18px) calc(50% - 3px),
+        calc(100% - 12px) calc(50% - 3px) !important;
+
+    background-size: 6px 6px, 6px 6px !important;
+    background-repeat: no-repeat !important;
+    padding-right: 42px !important;
+}
+
+select option {
+    background: #111111 !important;
+    color: #ffffff !important;
+    padding: 12px !important;
+}
+
+select option:hover,
+select option:checked,
+select option:focus {
+    background: #ff2e2e !important;
+    color: #ffffff !important;
+}
+
+label {
+    color: #d8d8d8 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: rgba(255,46,46,0.35) !important;
+    box-shadow: 0 0 0 3px rgba(255,46,46,0.08) !important;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="topbar">
+        <a href="javascript:history.back()" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+
+        <div class="title">
+            <h1><i class="fa-solid fa-robot" style="color:#b87cff;"></i> AI Workout Generator</h1>
+            <p>Generate a smart workout plan based on your fitness goal</p>
+        </div>
+
+        <div class="live-badge">
+            <i class="fa-solid fa-bolt"></i> AI Engine Active
+        </div>
+    </div>
+
+    <div class="ai-grid">
+
+        <!-- Left -->
+        <div class="glass-card">
+            <h3>Workout Preferences</h3>
+
+            <div class="form-group">
+                <label>Select Goal</label>
+                <select id="goal">
+                    <option value="Fat Loss">🔥 Fat Loss & Toning</option>
+                    <option value="Muscle Gain">💪 Muscle Gain (Hypertrophy)</option>
+                    <option value="Strength">🏋️ Strength & Power</option>
+                    <option value="Endurance">🏃 Endurance</option>
+                    <option value="Core">🛡️ Core Definition</option>
+                    <option value="Flexibility">🤸 Flexibility & Mobility</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Workout Intensity</label>
+                <select id="intensity">
+                    <option value="Low">Low</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Workout Duration</label>
+                <select id="duration">
+                    <option value="30 Min">30 Min</option>
+                    <option value="45 Min">45 Min</option>
+                    <option value="60 Min">60 Min</option>
+                </select>
+            </div>
+
+            <button class="generate-btn" onclick="generatePlan()">
+                Generate AI Workout <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </button>
+        </div>
+
+        <!-- Right -->
+        <div class="glass-card">
+            <div class="result-head">
+                <h3>AI Workout Output</h3>
+                <div class="ai-badge" id="aiType">Waiting...</div>
+            </div>
+
+            <div class="plan-box" id="plan">
+                Select your goal and generate a personalized AI workout routine.
+            </div>
+
+            <div class="meta-grid">
+                <div class="meta">
+                    <span>Goal</span>
+                    <strong id="goalMeta">--</strong>
+                </div>
+                <div class="meta">
+                    <span>Intensity</span>
+                    <strong id="intensityMeta">--</strong>
+                </div>
+                <div class="meta">
+                    <span>Duration</span>
+                    <strong id="durationMeta">--</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function generatePlan(){
+    const goal = document.getElementById("goal").value;
+    const intensity = document.getElementById("intensity").value;
+    const duration = document.getElementById("duration").value;
+
+    const workouts = {
+        "Fat Loss": ["HIIT Sprints", "Jump Rope", "Mountain Climbers", "Burpees", "Core Finisher"],
+        "Muscle Gain": ["Bench Press", "Pull Ups", "Squats", "Deadlifts", "Protein Recovery"],
+        "Strength": ["Barbell Squats", "Bench Press", "Deadlift", "Overhead Press", "Farmer Carry"],
+        "Endurance": ["5K Run", "Cycling", "Swimming", "Interval Sprints", "Cooldown Walk"],
+        "Core": ["Plank", "Russian Twists", "Leg Raises", "Bicycle Crunches", "Hollow Hold"],
+        "Flexibility": ["Yoga Flow", "Hip Openers", "Mobility Stretch", "Cat-Cow", "Cooldown Stretch"]
+    };
+
+    let selected = workouts[goal];
+    let html = `<strong style="color:#caa8ff;">${goal} Protocol</strong><ul>`;
+
+    selected.forEach(item => {
+        html += `<li><i class="fa-solid fa-check" style="color:#b87cff;margin-right:8px;"></i>${item}</li>`;
+    });
+
+    html += `</ul><br><strong>AI Insight:</strong> This ${intensity.toLowerCase()} intensity ${duration} session is optimized for ${goal.toLowerCase()} and progressive fitness adaptation.`;
+
+    document.getElementById("plan").innerHTML = html;
+    document.getElementById("aiType").innerHTML = "Generated";
+    document.getElementById("goalMeta").innerHTML = goal;
+    document.getElementById("intensityMeta").innerHTML = intensity;
+    document.getElementById("durationMeta").innerHTML = duration;
+}
+</script>
+
+</body>
+</html>

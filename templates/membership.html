@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT_HUB Membership</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:url("/static/images/admin-bg.jpg") center/cover fixed no-repeat;
+            color:#fff;
+            padding:30px;
+            position:relative;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.58);
+            backdrop-filter:blur(6px);
+            z-index:-1;
+        }
+
+        .container{
+            width:100%;
+            max-width:1200px;
+            margin:auto;
+            background:rgba(18,18,18,.55);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:30px;
+            backdrop-filter:blur(16px);
+            box-shadow:0 18px 45px rgba(0,0,0,.35);
+            padding:34px;
+        }
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-bottom:28px;
+        }
+
+        .back-btn{
+            color:#cfcfcf;
+            text-decoration:none;
+            font-weight:600;
+            font-size:.95rem;
+        }
+
+        .back-btn:hover{ color:#fff; }
+
+        .title-wrap h1{
+            font-size:2.2rem;
+            margin-bottom:8px;
+            color:#fff;
+        }
+
+        .title-wrap p{
+            color:#bdbdbd;
+            font-size:.95rem;
+        }
+
+        .live-plan{
+            padding:10px 16px;
+            border-radius:999px;
+            background:rgba(0,255,140,.10);
+            border:1px solid rgba(0,255,140,.18);
+            color:#00ff9d;
+            font-weight:700;
+            font-size:.85rem;
+        }
+
+        .pricing-grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:24px;
+            margin-top:18px;
+        }
+
+        .plan-card{
+            position:relative;
+            padding:30px;
+            border-radius:26px;
+            background:linear-gradient(145deg, rgba(20,20,20,.82), rgba(8,8,8,.55));
+            border:1px solid rgba(255,255,255,.08);
+            transition:.3s ease;
+            overflow:hidden;
+        }
+
+        .plan-card:hover{
+            transform:translateY(-8px);
+            border-color:rgba(255,46,46,.35);
+            box-shadow:0 20px 40px rgba(255,46,46,.12);
+        }
+
+        .plan-card::after{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:linear-gradient(180deg, rgba(255,255,255,.03), transparent);
+            pointer-events:none;
+        }
+
+        .plan-title{
+            font-size:1.4rem;
+            font-weight:800;
+            margin-bottom:10px;
+            text-transform:uppercase;
+            letter-spacing:.08em;
+        }
+
+        .plan-price{
+            font-size:2.5rem;
+            font-weight:800;
+            margin-bottom:24px;
+        }
+
+        .plan-price span{
+            font-size:.95rem;
+            color:#aaa;
+            font-weight:500;
+        }
+
+        .plan-features{
+            list-style:none;
+            margin-bottom:28px;
+            display:flex;
+            flex-direction:column;
+            gap:14px;
+        }
+
+        .plan-features li{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            color:#d7d7d7;
+            font-size:.95rem;
+        }
+
+        .plan-features i{
+            color:#00ff9d;
+        }
+
+        .plan-btn,
+        .active-badge{
+            width:100%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:10px;
+            padding:14px;
+            border:none;
+            border-radius:14px;
+            font-weight:700;
+            font-size:.95rem;
+        }
+
+        .plan-btn{
+            background:linear-gradient(45deg,#ff1f1f,#ff4d4d);
+            color:#fff;
+            cursor:pointer;
+            transition:.25s;
+        }
+
+        .plan-btn:hover{
+            transform:translateY(-2px);
+            box-shadow:0 10px 24px rgba(255,0,0,.22);
+        }
+
+        .active-badge{
+            background:rgba(0,255,140,.10);
+            border:1px solid rgba(0,255,140,.20);
+            color:#00ff9d;
+        }
+
+        .basic .plan-title{ color:#cfcfcf; }
+        .premium .plan-title{ color:#ffaa00; }
+        .elite .plan-title{ color:#ff2e2e; }
+
+        .elite{
+            border:1px solid rgba(255,46,46,.30);
+            box-shadow:0 0 35px rgba(255,46,46,.08);
+        }
+
+        .elite::before{
+            content:"MOST POPULAR";
+            position:absolute;
+            top:16px;
+            right:-34px;
+            background:#ff2e2e;
+            color:#fff;
+            font-size:.72rem;
+            font-weight:800;
+            padding:6px 36px;
+            transform:rotate(45deg);
+            letter-spacing:.06em;
+        }
+
+        .membership-info{
+            margin-top:28px;
+            padding:22px;
+            border-radius:22px;
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.06);
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:16px;
+        }
+
+        .info-box{
+            padding:18px;
+            border-radius:18px;
+            background:rgba(0,0,0,.18);
+            border:1px solid rgba(255,255,255,.05);
+        }
+
+        .info-box span{
+            display:block;
+            font-size:.82rem;
+            color:#aaa;
+            margin-bottom:8px;
+        }
+
+        .info-box strong{
+            font-size:1.05rem;
+            color:#fff;
+        }
+
+        @media(max-width:980px){
+            .pricing-grid{
+                grid-template-columns:1fr;
+            }
+
+            .membership-info{
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <a href="javascript:history.back()" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+
+        <div class="title-wrap">
+            <h1><i class="fa-solid fa-id-card" style="color:#ff2e2e;"></i> Membership Tiers</h1>
+            <p>Select a plan to elevate your fitness journey</p>
+        </div>
+
+        <div class="live-plan">
+            <i class="fa-solid fa-bolt"></i> Active Plan: {{ current_plan }}
+        </div>
+    </div>
+
+{% if membership_status.status == "inactive" %}
+<div class="member-alert warning">
+    <i class="fa-solid fa-circle-info"></i>
+    No active membership plan.
+</div>
+
+{% elif membership_status.status == "pending_approval" %}
+<div class="member-alert warning">
+    <i class="fa-solid fa-hourglass-half"></i>
+    Payment submitted. Waiting for admin approval.
+</div>
+
+{% elif membership_status.status == "warning" %}
+<div class="member-alert warning">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    Your membership expires in {{ membership_status.days_left }} day(s). Renew now to avoid interruption.
+</div>
+
+{% elif membership_status.status == "expires_today" %}
+<div class="member-alert danger">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    Your membership expires today. Renew now to avoid account restriction.
+</div>
+
+{% elif membership_status.status == "grace" %}
+<div class="member-alert danger">
+    <i class="fa-solid fa-lock"></i>
+    Membership expired {{ membership_status.days_left }} day(s) ago. Renew before access is locked.
+</div>
+{% endif %}
+
+    <div class="pricing-grid">
+
+        <!-- BASIC -->
+        <div class="plan-card basic">
+            <div class="plan-title">Basic</div>
+            <div class="plan-price">₹1,499 <span>/month</span></div>
+
+            <ul class="plan-features">
+                <li><i class="fa-solid fa-check"></i> Standard Gym Access</li>
+                <li><i class="fa-solid fa-check"></i> Free Weights Area</li>
+                <li><i class="fa-solid fa-check"></i> Locker Room Access</li>
+            </ul>
+
+            {% if current_plan == 'Basic' %}
+                <div class="active-badge"><i class="fa-solid fa-circle-check"></i> Current Plan</div>
+            {% else %}
+                <form action="/renew_membership" method="POST">
+                    <input type="hidden" name="plan" value="Basic">
+                    <button type="submit" class="plan-btn">Choose Basic</button>
+                </form>
+            {% endif %}
+        </div>
+
+        <!-- PREMIUM -->
+        <div class="plan-card premium">
+            <div class="plan-title">Premium</div>
+            <div class="plan-price">₹2,499 <span>/month</span></div>
+
+            <ul class="plan-features">
+                <li><i class="fa-solid fa-check"></i> 24/7 Gym Access</li>
+                <li><i class="fa-solid fa-check"></i> AI Workout Generator</li>
+                <li><i class="fa-solid fa-check"></i> Group Classes</li>
+                <li><i class="fa-solid fa-check"></i> Progress Analytics</li>
+            </ul>
+
+            {% if current_plan == 'Premium' %}
+                <div class="active-badge"><i class="fa-solid fa-circle-check"></i> Current Plan</div>
+            {% else %}
+                <form action="/renew_membership" method="POST">
+                    <input type="hidden" name="plan" value="Premium">
+                    <button type="submit" class="plan-btn">Upgrade Premium</button>
+                </form>
+            {% endif %}
+        </div>
+
+        <!-- ELITE -->
+        <div class="plan-card elite">
+            <div class="plan-title">Elite</div>
+            <div class="plan-price">₹4,999 <span>/month</span></div>
+
+            <ul class="plan-features">
+                <li><i class="fa-solid fa-check"></i> Universal Global Access</li>
+                <li><i class="fa-solid fa-check"></i> Biometric Dashboard</li>
+                <li><i class="fa-solid fa-check"></i> 4 Free Trainer Sessions</li>
+                <li><i class="fa-solid fa-check"></i> VIP Sauna & Spa</li>
+            </ul>
+
+            {% if current_plan == 'Elite' %}
+                <div class="active-badge"><i class="fa-solid fa-circle-check"></i> Current Plan</div>
+            {% else %}
+                <form action="/renew_membership" method="POST">
+                    <input type="hidden" name="plan" value="Elite">
+                    <button type="submit" class="plan-btn">Upgrade Elite</button>
+                </form>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="membership-info">
+        <div class="info-box">
+            <span>Current Membership</span>
+            <strong>{{ current_plan }}</strong>
+        </div>
+        <div class="info-box">
+            <span>Billing Cycle</span>
+            <strong>Monthly Renewal</strong>
+        </div>
+        <div class="info-box">
+            <span>Member Status</span>
+            <strong style="color:#00ff9d;">Active</strong>
+        </div>
+    </div>
+
+</div>
+
+
+
+</body>
+</html>

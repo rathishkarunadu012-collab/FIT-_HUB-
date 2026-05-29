@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaderboard - FIT_HUB</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+:root{
+    --glass:rgba(15,18,32,.78);
+    --glass-soft:rgba(255,255,255,.04);
+    --border:rgba(255,255,255,.08);
+    --text:#fff;
+    --muted:#aab2d5;
+    --cyan:#00f7ff;
+    --pink:#ff2e63;
+    --gold:#ffd700;
+}
+body{
+    min-height:100vh;
+    background:url("/static/images/admin-bg.jpg") center/cover fixed no-repeat;
+    color:var(--text);
+    padding:28px;
+    position:relative;
+}
+body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+        radial-gradient(circle at 18% 20%, rgba(255,46,99,.08), transparent 25%),
+        radial-gradient(circle at 82% 10%, rgba(0,247,255,.08), transparent 25%),
+        rgba(0,0,0,.75);
+    backdrop-filter:blur(10px);
+    z-index:-1;
+}
+.container{
+    max-width:1220px;
+    margin:auto;
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:30px;
+    backdrop-filter:blur(18px);
+    box-shadow:0 25px 80px rgba(0,0,0,.35);
+    padding:34px;
+}
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:26px;
+}
+.back-btn{color:#ddd;text-decoration:none;font-weight:600;}
+.title{text-align:center;flex:1;}
+.title h1{font-size:2.4rem;margin-bottom:6px;}
+.title p{color:var(--muted);font-size:1rem;}
+.live-badge{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 16px;border-radius:999px;
+    background:rgba(0,255,170,.08);
+    border:1px solid rgba(0,255,170,.18);
+    color:#00ffb7;font-weight:700;
+}
+.live-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:#00ffb7;box-shadow:0 0 12px #00ffb7;
+    animation:pulse 1.5s infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.35);opacity:.6;}}
+
+.top-three{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin:26px 0;
+}
+.top-card{
+    text-align:center;
+    padding:28px;
+    border-radius:24px;
+    background:var(--glass-soft);
+    border:1px solid var(--border);
+    transition:.3s ease;
+}
+.top-card:hover{transform:translateY(-6px);}
+.top-card i{font-size:2rem;margin-bottom:12px;}
+.top-card h3{font-size:1.2rem;margin-bottom:8px;}
+.top-card p{color:#d7dcf1;}
+
+.gold{border-top:4px solid var(--gold);box-shadow:0 0 22px rgba(255,215,0,.12);}
+.gold i,.gold h3{color:var(--gold);}
+.silver{border-top:4px solid #c0c0c0;}
+.silver i,.silver h3{color:#c0c0c0;}
+.bronze{border-top:4px solid #cd7f32;}
+.bronze i,.bronze h3{color:#cd7f32;}
+
+.leaderboard-list{display:flex;flex-direction:column;gap:14px;}
+
+.rank-item{
+    display:grid;
+    grid-template-columns:80px 1fr auto;
+    gap:16px;
+    align-items:center;
+    padding:20px;
+    border-radius:22px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.06);
+    transition:.25s ease;
+}
+.rank-item:hover{transform:translateY(-3px);background:rgba(255,255,255,.05);}
+.rank-no{font-size:1.2rem;font-weight:800;color:var(--pink);}
+.member-wrap{display:flex;flex-direction:column;gap:10px;}
+.member{display:flex;align-items:center;gap:12px;font-weight:700;}
+.member i{color:var(--pink);}
+.bar{
+    width:100%;height:9px;border-radius:999px;
+    background:rgba(255,255,255,.06);overflow:hidden;
+}
+.bar-fill{
+    height:100%;border-radius:999px;
+    background:linear-gradient(90deg,var(--cyan),var(--pink));
+    animation:growBar 1.2s ease;
+}
+@keyframes growBar{from{width:0;}}
+.points{font-weight:800;font-size:1rem;}
+.rank-1{border-left:4px solid #ffd700;box-shadow:0 0 20px rgba(255,215,0,.08);}
+.rank-2{border-left:4px solid #c0c0c0;}
+.rank-3{border-left:4px solid #cd7f32;}
+
+@media(max-width:900px){
+    .top-three{grid-template-columns:1fr;}
+    .rank-item{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="topbar">
+        <a href="/dashboard" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+
+        <div class="title">
+            <h1><i class="fa-solid fa-trophy" style="color:#ffd700;"></i> Gym Leaderboard</h1>
+            <p>Live member rankings based on consistency & activity</p>
+        </div>
+
+        <div class="live-badge">
+            <span class="live-dot"></span> Live Rankings
+        </div>
+    </div>
+
+    <div class="top-three">
+        {% for r in rankings[:3] %}
+        <div class="top-card {% if loop.index == 1 %}gold{% elif loop.index == 2 %}silver{% else %}bronze{% endif %}">
+            <i class="fa-solid fa-crown"></i>
+            <h3>{{ r["member_name"] }}</h3>
+            <p>{{ r["count"] }} Points</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="leaderboard-list">
+        {% for r in rankings %}
+        <div class="rank-item {% if loop.index == 1 %}rank-1{% elif loop.index == 2 %}rank-2{% elif loop.index == 3 %}rank-3{% endif %}">
+            <div class="rank-no">#{{ loop.index }}</div>
+
+            <div class="member-wrap">
+                <div class="member">
+                    <i class="fa-solid fa-user"></i>
+                    {{ r["member_name"] }}
+                </div>
+                <div class="bar">
+                    <div class="bar-fill" style="width: {{ r['progress'] }}%;"></div>
+                </div>
+            </div>
+
+            <div class="points">{{ r["count"] }} pts</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+setInterval(() => {
+    window.location.reload();
+}, 10000);
+</script>
+
+</body>
+</html>

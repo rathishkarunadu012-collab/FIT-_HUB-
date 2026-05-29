@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT_HUB Trainer Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:url("/static/images/admin-bg.jpg") center/cover fixed no-repeat;
+            color:#fff;
+            padding:30px;
+            position:relative;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.58);
+            backdrop-filter:blur(6px);
+            z-index:-1;
+        }
+
+        .container{
+            width:100%;
+            max-width:1100px;
+            margin:auto;
+            background:rgba(18,18,18,.55);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:28px;
+            backdrop-filter:blur(16px);
+            box-shadow:0 18px 45px rgba(0,0,0,.35);
+            padding:34px;
+        }
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-bottom:28px;
+        }
+
+        .back-btn{
+            color:#cfcfcf;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .back-btn:hover{color:#fff;}
+
+        .title h1{
+            font-size:2.2rem;
+            margin-bottom:8px;
+        }
+
+        .title p{
+            color:#bbb;
+        }
+
+        .live-badge{
+            padding:10px 16px;
+            border-radius:999px;
+            background:rgba(0,255,170,.10);
+            border:1px solid rgba(0,255,170,.18);
+            color:#38ffd0;
+            font-weight:700;
+            font-size:.85rem;
+        }
+
+        .booking-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:24px;
+        }
+
+        .glass-card{
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:24px;
+            padding:24px;
+        }
+
+        .glass-card h3{
+            margin-bottom:18px;
+        }
+
+        .form-group{
+            margin-bottom:16px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:8px;
+            color:#ccc;
+            font-size:.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea{
+            width:100%;
+            padding:14px;
+            border-radius:14px;
+            border:1px solid rgba(255,255,255,.08);
+            background:rgba(255,255,255,.05);
+            color:#fff;
+            outline:none;
+        }
+
+        .form-group textarea{
+            resize:none;
+            min-height:110px;
+        }
+
+        .book-btn{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:14px;
+            background:linear-gradient(45deg,#00c896,#32ffd0);
+            color:#fff;
+            font-weight:700;
+            cursor:pointer;
+        }
+
+        .summary-head{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:18px;
+        }
+
+        .slot-badge{
+            padding:8px 12px;
+            border-radius:999px;
+            font-size:.8rem;
+            font-weight:700;
+            background:rgba(0,255,170,.12);
+            color:#38ffd0;
+        }
+
+        .summary-box{
+            padding:18px;
+            border-radius:18px;
+            background:rgba(0,0,0,.18);
+            border:1px solid rgba(255,255,255,.06);
+            line-height:1.8;
+            color:#ddd;
+            margin-bottom:18px;
+        }
+
+        .trainer-stats{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:12px;
+        }
+
+        .stat{
+            padding:16px;
+            border-radius:18px;
+            background:rgba(255,255,255,.04);
+            text-align:center;
+        }
+
+        .stat span{
+            display:block;
+            color:#999;
+            font-size:.82rem;
+            margin-bottom:8px;
+        }
+
+        .stat strong{
+            font-size:1.05rem;
+            color:#fff;
+        }
+
+        @media(max-width:900px){
+            .booking-grid{grid-template-columns:1fr;}
+            .trainer-stats{grid-template-columns:1fr;}
+        }
+
+        /* ===== Global Visibility Fix ===== */
+input,
+select,
+textarea {
+    background: rgba(18,18,18,0.92) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.08) !important;
+    outline: none !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(255,255,255,0.55) !important;
+}
+
+select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+
+    background-image:
+        linear-gradient(45deg, transparent 50%, #ffffff 50%),
+        linear-gradient(135deg, #ffffff 50%, transparent 50%) !important;
+
+    background-position:
+        calc(100% - 18px) calc(50% - 3px),
+        calc(100% - 12px) calc(50% - 3px) !important;
+
+    background-size: 6px 6px, 6px 6px !important;
+    background-repeat: no-repeat !important;
+    padding-right: 42px !important;
+}
+
+select option {
+    background: #111111 !important;
+    color: #ffffff !important;
+    padding: 12px !important;
+}
+
+select option:hover,
+select option:checked,
+select option:focus {
+    background: #ff2e2e !important;
+    color: #ffffff !important;
+}
+
+label {
+    color: #d8d8d8 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: rgba(255,46,46,0.35) !important;
+    box-shadow: 0 0 0 3px rgba(255,46,46,0.08) !important;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="topbar">
+        <a href="javascript:history.back()" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+
+        <div class="title">
+            <h1><i class="fa-solid fa-user-check" style="color:#38ffd0;"></i> Book Trainer</h1>
+            <p>Schedule a personal session with your preferred FIT_HUB trainer</p>
+        </div>
+
+        <div class="live-badge">
+            <i class="fa-solid fa-bolt"></i> Live Slot Booking
+        </div>
+    </div>
+
+    <div class="booking-grid">
+
+        <!-- Left -->
+        <div class="glass-card">
+            <h3>Session Booking</h3>
+
+            <form action="/book_session" method="POST">
+                <div class="form-group">
+                    <label>Notes / Session Goal</label>
+                    <textarea name="notes" placeholder="Example: Weight loss / strength / cardio / flexibility"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Trainer</label>
+                    <select name="trainer_name" id="trainerSelect" onchange="updateSummary()" required>
+                        {% for t in trainers %}
+                        <option value="{{t.name}}" data-special="{{t.specialization}}">
+                            {{t.name}} - {{t.specialization}}
+                        </option>
+                        {% else %}
+                        <option value="">No trainers available</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Session Date</label>
+                    <input type="date" name="date" id="sessionDate" onchange="updateSummary()" required>
+                </div>
+
+                <button type="submit" class="book-btn">
+                    Book Session <i class="fa-solid fa-calendar-check"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right -->
+        <div class="glass-card">
+            <div class="summary-head">
+                <h3>Booking Summary</h3>
+                <div class="slot-badge" id="slotStatus">Waiting...</div>
+            </div>
+
+            <div class="summary-box" id="summaryBox">
+                Select your trainer and session date to preview your booking summary.
+            </div>
+
+            <div class="trainer-stats">
+                <div class="stat">
+                    <span>Session Type</span>
+                    <strong id="sessionType">--</strong>
+                </div>
+                <div class="stat">
+                    <span>Status</span>
+                    <strong id="sessionStatus">--</strong>
+                </div>
+                <div class="stat">
+                    <span>Slot</span>
+                    <strong id="sessionSlot">--</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function updateSummary(){
+    const trainer = document.getElementById("trainerSelect");
+    const date = document.getElementById("sessionDate").value;
+    const selected = trainer.options[trainer.selectedIndex];
+
+    if(!selected || !date){
+        return;
+    }
+
+    const trainerName = selected.value;
+    const specialization = selected.getAttribute("data-special");
+
+    document.getElementById("slotStatus").innerHTML = "Slot Ready";
+    document.getElementById("summaryBox").innerHTML =
+        `<strong>Trainer:</strong> ${trainerName}<br>
+         <strong>Specialization:</strong> ${specialization}<br>
+         <strong>Date:</strong> ${date}<br><br>
+         Your personal training session is ready to be booked.`;
+
+    document.getElementById("sessionType").innerHTML = specialization;
+    document.getElementById("sessionStatus").innerHTML = "Ready";
+    document.getElementById("sessionSlot").innerHTML = "Available";
+}
+</script>
+
+</body>
+</html>
